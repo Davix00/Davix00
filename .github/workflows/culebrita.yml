@@ -1,0 +1,49 @@
+# Culebrita que se come la cuadrícula de contribuciones (Platane/snk), en claro y oscuro,
+# enmarcada en el estilo Comprobante y publicada en la rama `output` (carpeta culebrita/).
+name: Culebrita de contribuciones
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # diario, 00:17 en Puebla (UTC−6)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/culebrita.yml
+      - scripts/culebrita.mjs
+      - scripts/lib/**
+      - scripts/publicar-output.sh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: culebrita
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      # Colores: mantener en sincronía con PALETA_CULEBRITA de scripts/culebrita.mjs.
+      # color_dots: sin contribuciones, luego de menos a más.
+      - name: Generar la culebrita
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snk/claro.svg?color_snake=#121210&color_dots=#e3dfd3,#f0c4b2,#e38463,#c73a12,#7f2208
+            dist/snk/oscuro.svg?color_snake=#eceae2&color_dots=#22211c,#4d2114,#8f3418,#e0552c,#ff8a63&color_dot_border=#ffffff0a
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Enmarcar en estilo Comprobante
+        run: node scripts/culebrita.mjs --entrada dist/snk --salida dist/culebrita
+
+      - name: Publicar en la rama output
+        run: bash scripts/publicar-output.sh dist/culebrita culebrita

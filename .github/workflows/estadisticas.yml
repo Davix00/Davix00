@@ -1,0 +1,44 @@
+# Tarjeta de estadísticas públicas (repos públicos sin forks, estrellas, commits del año y
+# lenguajes) generada con un script propio sin dependencias y publicada en la rama `output`
+# (carpeta estadisticas/). Sin servicios externos: solo la API de GitHub.
+name: Estadísticas del perfil
+
+on:
+  schedule:
+    - cron: "47 6 * * *" # diario, 00:47 en Puebla (UTC−6)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/estadisticas.yml
+      - scripts/estadisticas.mjs
+      - scripts/lib/**
+      - scripts/publicar-output.sh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estadisticas
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # El GITHUB_TOKEN del workflow solo da más cuota a la API; el script filtra
+      # repos privados y forks, y no imprime nombres de repositorios.
+      - name: Generar la tarjeta
+        run: node scripts/estadisticas.mjs --usuario "${{ github.repository_owner }}" --salida dist/estadisticas
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar en la rama output
+        run: bash scripts/publicar-output.sh dist/estadisticas estadisticas
