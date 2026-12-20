@@ -53,5 +53,3 @@ Desarrollador full stack en Puebla, México. Construyo software de compras, inve
   <a href="https://www.linkedin.com/in/davidgalavizgarcia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-linkedin-oscuro.svg"><img alt="LinkedIn: davidgalavizgarcia" src="assets/boton-linkedin-claro.svg" height="44"></picture></a>
   <a href="https://cartaporteguard.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-cartaporteguard-oscuro.svg"><img alt="CartaPorteGuard: demo" src="assets/boton-cartaporteguard-claro.svg" height="44"></picture></a>
 </p>
-
-<sub>Folio DGG-0003 · Puebla, México · Este documento es una representación digital de un perfil profesional.</sub>
