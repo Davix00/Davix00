@@ -34,20 +34,9 @@ export const temas = {
 };
 
 export const persona = {
-  nombre: "David Galavíz García",
-  nombreCorto: "David Galavíz",
-  apellidos: "García",
-  puesto: "Desarrollador Full Stack",
-  lugar: "Puebla, México",
   dominio: "davidgalaviz.com",
-  folio: "DGG-0003",
   stack: [".NET", "C#", "SQL Server", "React", "TypeScript"],
 };
-
-/** Cadena original decorativa (formato ||a|b|c||), como en el hero del portfolio. */
-export function cadenaOriginal(partes) {
-  return `||${partes.join("|")}||`;
-}
 
 /* ───────────────────────── Fuentes ───────────────────────── */
 
@@ -212,14 +201,3 @@ export async function documento({ ancho, alto, titulo, descripcion, css, cuerpo,
     `</svg>`,
   ].join("\n");
 }
-
-/** Recorta un texto monoespaciado a `max` caracteres con elipsis. */
-export function recortar(texto, max) {
-  const chars = [...texto];
-  return chars.length <= max ? texto : `${chars.slice(0, max - 1).join("")}…`;
-}
-
-/* ───────────────────────── Animación ───────────────────────── */
-
-/** Porcentaje de un instante (s) dentro de un ciclo (s). */
-export const pct = (t, ciclo) => `${r3((t / ciclo) * 100)}%`;

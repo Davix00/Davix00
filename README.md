@@ -6,22 +6,13 @@
     - Rama output: culebrita y estadísticas, que generan a diario los workflows de .github/workflows.
 -->
 
-<a href="https://www.davidgalaviz.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/encabezado-movil-oscuro.svg">
-    <source media="(max-width: 600px)" srcset="assets/encabezado-movil-claro.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/encabezado-oscuro.svg">
-    <img alt="Comprobante de perfil, folio DGG-0003: David Galavíz García, Desarrollador Full Stack en Puebla, México. Stack: .NET, C#, SQL Server, React y TypeScript." src="assets/encabezado-claro.svg" width="100%">
-  </picture>
-</a>
-
 Desarrollador full stack en Puebla, México. Construyo software de compras, inventario y Carta Porte con **.NET, C# y SQL Server**, y herramientas web con **React y TypeScript**. Creador de [CartaPorteGuard](https://cartaporteguard.vercel.app).
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/terminal-movil-oscuro.svg">
   <source media="(max-width: 600px)" srcset="assets/terminal-movil-claro.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-oscuro.svg">
-  <img alt="Terminal de PowerShell con neofetch. david@puebla. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Bases de datos: SQL Server. Proyecto actual: CartaPorteGuard. Uptime: desde los 10 años (soporte técnico con mi papá). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="100%">
+  <img alt="Terminal de PowerShell con winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Bases de datos: SQL Server. Proyecto actual: CartaPorteGuard. Uptime: desde los 10 años (soporte técnico con mi papá). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="508">
 </picture>
 
 ## § 01 · Proyectos destacados
