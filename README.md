@@ -18,8 +18,7 @@ Desarrollador full stack en Puebla, México. Construyo software de compras, inve
 ## § 01 · Proyectos destacados
 
 <p>
-  <a href="https://cartaporteguard.vercel.app"><img alt="Vista previa de CartaPorteGuard: clasifica, valida y timbra sin sustos" src="https://cartaporteguard.vercel.app/og.png" width="49%"></a>
-  <a href="https://www.davidgalaviz.com"><img alt="Vista previa del portfolio de David Galavíz García" src="https://www.davidgalaviz.com/opengraph-image" width="49%"></a>
+  <a href="https://cartaporteguard.vercel.app"><img alt="Vista previa de CartaPorteGuard: clasifica, valida y timbra sin sustos" src="https://cartaporteguard.vercel.app/og.png" width="508"></a>
 </p>
 
 **Anexo A · [CartaPorteGuard](https://cartaporteguard.vercel.app)**: herramienta web para timbrar la Carta Porte 3.1 sin sustos. Sugiere la clave SAT de cada artículo, detecta material peligroso y valida listas de Excel y XML con 64 reglas; todo corre en el navegador, sin subir archivos. `React 19` `TypeScript` `Vite` `Web Workers` · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
