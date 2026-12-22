@@ -18,19 +18,35 @@ Desarrollador full stack en Puebla, México. Construyo software de compras, inve
 
 ## § 01 · Proyectos destacados
 
+### [StockPilot](https://github.com/Davix00/StockPilot)
+
+API de compras e inventario: sugiere qué comprar, cuándo y cuánto, y explica cada cálculo paso a paso.
+
 <p>
   <a href="https://github.com/Davix00/StockPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.svg"><img alt="StockPilot, API de compras e inventario. Qué comprar, cuándo y cuánto: clasificación ABC, ideal de compra, cálculo paso a paso y órdenes de compra." src="assets/stockpilot-claro.svg" width="508"></picture></a>
 </p>
 
-**Anexo A · [StockPilot](https://github.com/Davix00/StockPilot)**: API de compras e inventario. Hace la clasificación ABC por línea de producto, calcula el ideal de compra de cada sucursal y arma las órdenes de compra por proveedor; cada sugerencia se explica paso a paso. `ASP.NET Core` `.NET 10` `Dapper` `T-SQL` · [![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [Ver código ↗](https://github.com/Davix00/StockPilot)
+`ASP.NET Core` `.NET 10` `Dapper` `T-SQL` · [![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [Ver código ↗](https://github.com/Davix00/StockPilot)
+
+---
+
+### [CartaPorteGuard](https://cartaporteguard.vercel.app)
+
+Herramienta web para la Carta Porte 3.1: sugiere claves SAT y valida tus listas sin subir archivos.
 
 <p>
   <a href="https://cartaporteguard.vercel.app"><img alt="Vista previa de CartaPorteGuard: clasifica, valida y timbra sin sustos" src="https://cartaporteguard.vercel.app/og.png" width="508"></a>
 </p>
 
-**Anexo B · [CartaPorteGuard](https://cartaporteguard.vercel.app)**: herramienta web para timbrar la Carta Porte 3.1 sin sustos. Sugiere la clave SAT de cada artículo, detecta material peligroso y valida listas de Excel y XML con 64 reglas; todo corre en el navegador, sin subir archivos. `React 19` `TypeScript` `Vite` `Web Workers` · [![CI](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml) · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
+`React 19` `TypeScript` `Vite` `Web Workers` · [![CI](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml) · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
 
-**Anexo C · [Portfolio](https://www.davidgalaviz.com)**: mi CV como un comprobante con folios, retícula y sello; experiencia, proyectos y contacto. `Next.js` `TypeScript` `Tailwind CSS` · [davidgalaviz.com ↗](https://www.davidgalaviz.com)
+---
+
+### [Portfolio](https://www.davidgalaviz.com)
+
+Mi CV en forma de comprobante: experiencia, proyectos y contacto.
+
+`Next.js` `TypeScript` `Tailwind CSS` · [davidgalaviz.com ↗](https://www.davidgalaviz.com)
 
 ## § 02 · Actividad
 
