@@ -27,7 +27,7 @@ Desarrollador full stack en Puebla, México. Construyo software de compras, inve
   <a href="https://cartaporteguard.vercel.app"><img alt="Vista previa de CartaPorteGuard: clasifica, valida y timbra sin sustos" src="https://cartaporteguard.vercel.app/og.png" width="508"></a>
 </p>
 
-**Anexo B · [CartaPorteGuard](https://cartaporteguard.vercel.app)**: herramienta web para timbrar la Carta Porte 3.1 sin sustos. Sugiere la clave SAT de cada artículo, detecta material peligroso y valida listas de Excel y XML con 64 reglas; todo corre en el navegador, sin subir archivos. `React 19` `TypeScript` `Vite` `Web Workers` · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
+**Anexo B · [CartaPorteGuard](https://cartaporteguard.vercel.app)**: herramienta web para timbrar la Carta Porte 3.1 sin sustos. Sugiere la clave SAT de cada artículo, detecta material peligroso y valida listas de Excel y XML con 64 reglas; todo corre en el navegador, sin subir archivos. `React 19` `TypeScript` `Vite` `Web Workers` · [![CI](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml) · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
 
 **Anexo C · [Portfolio](https://www.davidgalaviz.com)**: mi CV como un comprobante con folios, retícula y sello; experiencia, proyectos y contacto. `Next.js` `TypeScript` `Tailwind CSS` · [davidgalaviz.com ↗](https://www.davidgalaviz.com)
 
