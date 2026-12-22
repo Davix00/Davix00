@@ -45,7 +45,6 @@ export const AVANCE_MONO = 0.6;
 
 const FAMILIAS = {
   d8: { familia: "Archivo", ejes: "wdth,wght@112.5,800", alias: "DG Display", peso: 800 },
-  d7: { familia: "Archivo", ejes: "wdth,wght@112.5,700", alias: "DG Display", peso: 700 },
   m4: { familia: "IBM Plex Mono", ejes: "wght@400", alias: "DG Mono", peso: 400 },
   m5: { familia: "IBM Plex Mono", ejes: "wght@500", alias: "DG Mono", peso: 500 },
   m6: { familia: "IBM Plex Mono", ejes: "wght@600", alias: "DG Mono", peso: 600 },
@@ -171,7 +170,6 @@ export function reticula({ x0, x1, y0, y1, columnas = 12, medianil = 16 }) {
 export function cssTema(t) {
   return [
     `.paper{fill:${t.paper}}`,
-    `.paper2{fill:${t.paper2}}`,
     `.ink{fill:${t.ink}}`,
     `.muted{fill:${t.muted}}`,
     `.accent{fill:${t.accent}}`,

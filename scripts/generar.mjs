@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Genera los SVG estáticos del perfil en assets/ (estilo "Comprobante"):
- *   terminal (tipo winfetch), resultados y botones de contacto,
+ *   terminal (tipo winfetch), vista previa de StockPilot y botones de contacto,
  *   cada uno en claro / oscuro y, cuando aplica, en versión de escritorio y de celular.
  *
  * Uso:  node scripts/generar.mjs
@@ -348,85 +348,77 @@ async function terminal(nombreTema, formato) {
   });
 }
 
-/* ───────────────────────── Resultados (conceptos) ───────────────────────── */
+/* ───────────────────────── StockPilot (anexo) ───────────────────────── */
 
-const CONCEPTOS = [
-  { valor: "+6,000", etiqueta: ["artículos"], acento: false },
-  { valor: "7", etiqueta: ["zonas"], acento: false },
-  { valor: "+55", etiqueta: ["sucursales"], acento: false },
-  { valor: "−62.5 %", etiqueta: ["tasa de", "desabasto"], acento: true },
-  { valor: "−44.4 %", etiqueta: ["stock", "estancado"], acento: true },
+/*
+ * Vista previa de StockPilot para "Proyectos destacados": las rutas reales de la API en el
+ * orden en que las usa un comprador, como renglones de un comprobante. Sin cifras ni animación:
+ * se lee completa en cualquier visor.
+ * Mismo ancho que la vista previa de CartaPorteGuard; en celular se ajusta a la columna.
+ */
+const RUTAS_STOCKPILOT = [
+  { metodo: "POST", ruta: "/abc/recalculate", concepto: "Clasificación ABC" },
+  { metodo: "POST", ruta: "/purchase-targets/recalculate", concepto: "Ideal de compra" },
+  { metodo: "GET", ruta: "/purchase-targets/{branchId}/{productId}", concepto: "Paso a paso" },
+  { metodo: "POST", ruta: "/purchase-orders/suggest", concepto: "Órdenes de compra" },
 ];
 
-async function resultados(nombreTema, formato) {
+async function stockpilot(nombreTema) {
   const t = temas[nombreTema];
   const f = new Fuentes();
-  const movil = formato === "movil";
-  const W = movil ? 440 : 860;
-  const M = movil ? 20 : 32;
+  const W = 508;
+  const M = 24;
   const x1 = W - M;
-  const lbl = movil ? 11 : 12;
-  const cifra = movil ? 32 : 36;
-  const etq = movil ? 12 : 13;
-  // Celular: 3 + 2 columnas; escritorio: una fila de 5 con anchos según la cifra.
-  const filasConceptos = movil ? [CONCEPTOS.slice(0, 3), CONCEPTOS.slice(3)] : [CONCEPTOS];
-  const pesos = movil ? [[1, 1, 1], [1, 1]] : [[150, 110, 130, 203, 203]];
-  const altoFila = movil ? 104 : 112;
-  const top = movil ? 62 : 70;
-  const H = top + filasConceptos.length * altoFila + (movil ? 44 : 46);
-  let css = cssTema(t);
-  css += `@keyframes sube{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0px)}}`;
-  css += `@keyframes traza{from{transform:scaleX(0)}to{transform:scaleX(1)}}`;
-  css += `.traza{animation:traza 1.2s cubic-bezier(.16,1,.3,1) .1s both}`;
-  const partes = [];
+  const lbl = 11;
+  const tam = 12;
+  const titulo = 24;
+  const yLbl = 34;
+  const yTinta = 46;
+  const yTitulo = 88;
+  const yRutas = 108; // regla fina antes del primer renglón
+  const altoRenglon = 30;
+  const yPieRegla = yRutas + RUTAS_STOCKPILOT.length * altoRenglon;
+  const yPie = yPieRegla + 24;
+  const H = yPie + 18;
+  const partes = [
+    `<rect class="paper" width="${W}" height="${H}"/>`,
+    reticula({ x0: M, x1, y0: 0, y1: H, medianil: 10 }),
+    `<text x="${M}" y="${yLbl}" font-size="${lbl}" class="m5 accent lbl">${f.usar("m5", "ANEXO · STOCKPILOT")}</text>`,
+    `<text x="${x1}" y="${yLbl}" font-size="${lbl}" text-anchor="end" class="m5 muted lbl">${f.usar("m5", "API DE COMPRAS E INVENTARIO")}</text>`,
+    `<rect class="ink" x="${M}" y="${yTinta}" width="${x1 - M}" height="2"/>`,
+    `<text x="${M - 1}" y="${yTitulo}" font-size="${titulo}" letter-spacing="-0.02em" class="d8 ink">${f.usar("d8", "Qué comprar, cuándo y cuánto")}</text>`,
+  ];
 
-  partes.push(`<rect class="paper" width="${W}" height="${H}"/>`);
-  partes.push(reticula({ x0: M, x1, y0: 0, y1: H, medianil: movil ? 10 : 16 }));
-  partes.push(
-    `<text x="${M}" y="${top - 30}" font-size="${lbl}" class="m5 accent lbl">${f.usar("m5", movil ? "CONCEPTOS · COMPRAS" : "CONCEPTOS · SOFTWARE DE COMPRAS")}</text>`,
-    `<text x="${x1}" y="${top - 30}" font-size="${lbl}" text-anchor="end" class="m5 muted lbl">${f.usar("m5", "IMPORTE")}</text>`,
-    `<g transform="translate(${M} ${top - 18})"><rect class="ink traza" width="${x1 - M}" height="2"/></g>`,
-  );
-
-  let n = 0;
-  filasConceptos.forEach((fila, fi) => {
-    const y = top + fi * altoFila;
-    const total = pesos[fi].reduce((a, b) => a + b, 0);
-    const anchos = pesos[fi].map((p) => (p / total) * (x1 - M));
-    if (fi > 0) partes.push(`<rect class="rule" x="${M}" y="${y - 4}" width="${x1 - M}" height="1"/>`);
-    fila.forEach((concepto, ci) => {
-      const x = M + anchos.slice(0, ci).reduce((a, b) => a + b, 0);
-      css += `.q${n}{animation:sube .7s cubic-bezier(.16,1,.3,1) ${r3(0.35 + n * 0.14)}s both}`;
-      const sep = ci > 0 ? `<rect class="rule" x="${r1(x)}" y="${y + 10}" width="1" height="${altoFila - 26}"/>` : "";
-      const xt = ci > 0 ? x + (movil ? 12 : 16) : x;
-      const lineas = concepto.etiqueta
-        .map(
-          (l, li) =>
-            `<text x="${r1(xt)}" y="${y + cifra + 30 + li * (etq + 5)}" font-size="${etq}" class="m4 muted">${f.usar("m4", l)}</text>`,
-        )
-        .join("");
-      partes.push(
-        `${sep}<g class="q${n}"><text x="${r1(xt - 2)}" y="${y + cifra + 8}" font-size="${cifra}" letter-spacing="-0.02em" class="d8 ${concepto.acento ? "accent" : "ink"}" data-clave="cifra">${f.usar("d8", nbsp(concepto.valor))}</text>${lineas}</g>`,
-      );
-      n++;
-    });
+  const avance = tam * AVANCE_MONO;
+  const xMetodo = M + 3 * avance;
+  const xRuta = xMetodo + 5 * avance;
+  RUTAS_STOCKPILOT.forEach((r, i) => {
+    const arriba = yRutas + i * altoRenglon;
+    const y = arriba + 19;
+    const finRuta = xRuta + anchoMono(r.ruta, tam);
+    if (finRuta + 16 > x1 - anchoMono(r.concepto, tam)) throw new Error(`No cabe el renglón ${r.ruta}`);
+    partes.push(
+      `<rect class="rule" x="${M}" y="${arriba}" width="${x1 - M}" height="1"/>`,
+      `<text x="${M}" y="${y}" font-size="${tam}" class="m4 muted">${f.usar("m4", String(i + 1).padStart(2, "0"))}</text>`,
+      `<text x="${r1(xMetodo)}" y="${y}" font-size="${tam}" class="m5 accent">${f.usar("m5", r.metodo)}</text>`,
+      `<text x="${r1(xRuta)}" y="${y}" font-size="${tam}" class="m4 ink">${f.usar("m4", r.ruta)}</text>`,
+      `<text x="${x1}" y="${y}" font-size="${tam}" text-anchor="end" class="m4 muted">${f.usar("m4", r.concepto)}</text>`,
+    );
   });
 
-  const yPie = H - 18;
   partes.push(
-    `<rect class="rule" x="${M}" y="${yPie - 18}" width="${x1 - M}" height="1"/>`,
-    `<text x="${M}" y="${yPie}" font-size="${movil ? 10.5 : 12}" class="m4 muted">${f.usar("m4", `(${CONCEPTOS.length} filas afectadas)`)}</text>`,
-    `<text x="${x1}" y="${yPie}" font-size="${movil ? 10.5 : 12}" text-anchor="end" class="m4 muted">${f.usar("m4", "Detalle en davidgalaviz.com")}</text>`,
+    `<rect class="rule" x="${M}" y="${yPieRegla}" width="${x1 - M}" height="1"/>`,
+    `<text x="${M}" y="${yPie}" font-size="11" class="m4 muted">${f.usar("m4", "Los cálculos son procedimientos almacenados en T-SQL")}</text>`,
+    `<rect class="borde" x=".5" y=".5" width="${W - 1}" height="${H - 1}"/>`,
   );
-  partes.push(`<rect class="borde" x=".5" y=".5" width="${W - 1}" height="${H - 1}"/>`);
 
+  const resumen = RUTAS_STOCKPILOT.map((r) => `${r.concepto}: ${r.metodo} ${r.ruta}`).join("; ");
   return documento({
     ancho: W,
     alto: H,
-    titulo: "Resultados: software de compras",
-    descripcion:
-      "Software de compras para más de 6,000 artículos en 7 zonas y más de 55 sucursales: −62.5 % en la tasa de desabasto y −44.4 % de stock estancado.",
-    css,
+    titulo: "StockPilot: API de compras e inventario",
+    descripcion: `Qué comprar, cuándo y cuánto. ${resumen}. Los cálculos son procedimientos almacenados en T-SQL.`,
+    css: cssTema(t),
     cuerpo: partes.join("\n"),
     fuentes: f,
   });
@@ -484,8 +476,8 @@ async function principal() {
     for (const formato of ["escritorio", "movil"]) {
       const sufijo = `${formato === "movil" ? "movil-" : ""}${tema}`;
       trabajos.push([`terminal-${sufijo}.svg`, () => terminal(tema, formato)]);
-      trabajos.push([`resultados-${sufijo}.svg`, () => resultados(tema, formato)]);
     }
+    trabajos.push([`stockpilot-${tema}.svg`, () => stockpilot(tema)]);
     for (const b of BOTONES) trabajos.push([`boton-${b.id}-${tema}.svg`, () => boton(tema, b)]);
   }
   for (const [nombre, crear] of trabajos) {

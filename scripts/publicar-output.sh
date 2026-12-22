@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Publica una carpeta en la rama `output`, dentro de una subcarpeta, sin tocar lo que publicaron
-# otros workflows (culebrita y estadísticas comparten la rama).
+# Publica una carpeta en la rama `output`, dentro de una subcarpeta, sin tocar las demás
+# subcarpetas de la rama.
 #
 # Uso: bash scripts/publicar-output.sh <carpeta-origen> <subcarpeta-destino>
 #
@@ -36,7 +36,7 @@ for intento in 1 2 3 4; do
 Imágenes generadas por GitHub Actions para el README del perfil (no editar a mano):
 
 - `culebrita/`: culebrita de contribuciones (Platane/snk), enmarcada en el estilo Comprobante.
-- `estadisticas/`: tarjeta de estadísticas públicas (scripts/estadisticas.mjs).
+- `estadisticas/`: tarjeta de estadísticas anterior; el README ya no la usa y nada la actualiza.
 EOF
 
   (cd "$trabajo" && GIT_DIR="$gitdir" GIT_WORK_TREE="$trabajo" GIT_INDEX_FILE="$indice" git add -A .)

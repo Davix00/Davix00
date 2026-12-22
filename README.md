@@ -3,7 +3,7 @@
   https://www.davidgalaviz.com. Todas las imágenes son SVG propios, en claro/oscuro y en
   versión de celular:
     - assets/*.svg: se generan con `node scripts/generar.mjs`.
-    - Rama output: culebrita y estadísticas, que generan a diario los workflows de .github/workflows.
+    - Rama output: culebrita, que genera a diario el workflow de .github/workflows.
 -->
 
 Desarrollador full stack en Puebla, México. Construyo software de compras, inventario y Carta Porte con **.NET, C# y SQL Server**, y herramientas web con **React y TypeScript**. Creador de [CartaPorteGuard](https://cartaporteguard.vercel.app).
@@ -18,28 +18,20 @@ Desarrollador full stack en Puebla, México. Construyo software de compras, inve
 ## § 01 · Proyectos destacados
 
 <p>
+  <a href="https://github.com/Davix00/StockPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.svg"><img alt="StockPilot, API de compras e inventario. Qué comprar, cuándo y cuánto: clasificación ABC, ideal de compra, cálculo paso a paso y órdenes de compra." src="assets/stockpilot-claro.svg" width="508"></picture></a>
+</p>
+
+**Anexo A · [StockPilot](https://github.com/Davix00/StockPilot)**: API de compras e inventario. Hace la clasificación ABC por línea de producto, calcula el ideal de compra de cada sucursal y arma las órdenes de compra por proveedor; cada sugerencia se explica paso a paso. `ASP.NET Core` `.NET 10` `Dapper` `T-SQL` · [![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [Ver código ↗](https://github.com/Davix00/StockPilot)
+
+<p>
   <a href="https://cartaporteguard.vercel.app"><img alt="Vista previa de CartaPorteGuard: clasifica, valida y timbra sin sustos" src="https://cartaporteguard.vercel.app/og.png" width="508"></a>
 </p>
 
-**Anexo A · [CartaPorteGuard](https://cartaporteguard.vercel.app)**: herramienta web para timbrar la Carta Porte 3.1 sin sustos. Sugiere la clave SAT de cada artículo, detecta material peligroso y valida listas de Excel y XML con 64 reglas; todo corre en el navegador, sin subir archivos. `React 19` `TypeScript` `Vite` `Web Workers` · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
+**Anexo B · [CartaPorteGuard](https://cartaporteguard.vercel.app)**: herramienta web para timbrar la Carta Porte 3.1 sin sustos. Sugiere la clave SAT de cada artículo, detecta material peligroso y valida listas de Excel y XML con 64 reglas; todo corre en el navegador, sin subir archivos. `React 19` `TypeScript` `Vite` `Web Workers` · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
 
-**Anexo B · [Portfolio](https://www.davidgalaviz.com)**: mi CV como un comprobante con folios, retícula y sello; experiencia, proyectos y contacto. `Next.js` `TypeScript` `Tailwind CSS` · [davidgalaviz.com ↗](https://www.davidgalaviz.com)
-
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/resultados-movil-oscuro.svg">
-  <source media="(max-width: 600px)" srcset="assets/resultados-movil-claro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/resultados-oscuro.svg">
-  <img alt="Resultados: software de compras para más de 6,000 artículos en 7 zonas y más de 55 sucursales; −62.5 % en la tasa de desabasto y −44.4 % de stock estancado." src="assets/resultados-claro.svg" width="100%">
-</picture>
+**Anexo C · [Portfolio](https://www.davidgalaviz.com)**: mi CV como un comprobante con folios, retícula y sello; experiencia, proyectos y contacto. `Next.js` `TypeScript` `Tailwind CSS` · [davidgalaviz.com ↗](https://www.davidgalaviz.com)
 
 ## § 02 · Actividad
-
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/estadisticas/estadisticas-movil-oscuro.svg">
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/estadisticas/estadisticas-movil-claro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/estadisticas/estadisticas-oscuro.svg">
-  <img alt="Estadísticas públicas de GitHub: repositorios públicos sin forks, estrellas, commits del año y lenguajes principales." src="https://raw.githubusercontent.com/Davix00/Davix00/output/estadisticas/estadisticas-claro.svg" width="100%">
-</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/culebrita/culebrita-oscuro.svg">
