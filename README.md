@@ -5,15 +5,18 @@
     - assets/*.svg: se generan con `node scripts/generar.mjs`.
     - Rama output: camioncito (y culebrita, que se conserva para comparar), que generan a diario
       los workflows de .github/workflows.
+
+  El orden de los <source> importa: la versión oscura de escritorio va primero. Con un tema fijo,
+  GitHub reemplaza el media de las fuentes oscuras (se pierde el ancho) y gana la primera.
 -->
 
 Desarrollador full stack en Puebla, México. Construyo software de compras, inventario y Carta Porte con **.NET, C# y SQL Server**, y herramientas web con **React y TypeScript**. Creador de [CartaPorteGuard](https://cartaporteguard.vercel.app).
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/terminal-movil-oscuro.svg">
+  <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/terminal-oscuro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-movil-oscuro.svg">
   <source media="(max-width: 600px)" srcset="assets/terminal-movil-claro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-oscuro.svg">
-  <img alt="Terminal de PowerShell con winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Bases de datos: SQL Server. Proyectos actuales: StockPilot y CartaPorteGuard. Uptime: desde los 10 años (soporte técnico con mi papá). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="508">
+  <img alt="Terminal de PowerShell con winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Bases de datos: SQL Server. Proyectos actuales: StockPilot y CartaPorteGuard. Uptime: desde los 10 años (soporte técnico con mi papá). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="656">
 </picture>
 
 ## § 01 · Proyectos destacados
@@ -71,9 +74,9 @@ Mi CV en forma de comprobante: experiencia, proyectos y contacto.
 ## § 02 · Actividad
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-movil-oscuro.svg">
+  <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-oscuro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-movil-oscuro.svg">
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-movil-claro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-oscuro.svg">
   <img alt="Camioncito de reparto que recorre la cuadrícula de contribuciones de GitHub y deja una pila de paquetes en cada día con contribuciones públicas." src="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-claro.svg" width="100%">
 </picture>
 

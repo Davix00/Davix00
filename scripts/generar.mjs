@@ -38,7 +38,7 @@ const CSS_PARPADEO = `.parpadeo{animation:parpadeo 1.06s step-end infinite}@keyf
 
 /*
  * Logo propio (donde winfetch pinta el de Windows): un comprobante con las iniciales DG en
- * medios bloques y un código de barras. Compacto para que la tarjeta quepa en ~500 px.
+ * medios bloques y un código de barras.
  */
 const LETRA_D = ["█▀▀▀▄", "█   █", "█▄▄▄▀"];
 const LETRA_G = ["▄▀▀▀▀", "█  ▄▄", "▀▄▄▄█"];
@@ -76,8 +76,8 @@ const TRAZOS = {
 };
 
 /** Pinta una fila de segmentos [texto, color, fuente] en una retícula de celdas. */
-function pintarFila({ segmentos, x, y, avance, alto, tam, f }) {
-  const arriba = y - alto * 0.74;
+function pintarFila({ segmentos, x, y, avance, alto, ascenso, tam, f }) {
+  const arriba = y - alto * ascenso;
   const medio = r1(arriba + alto / 2);
   const rellenos = {};
   const trazos = {};
@@ -136,8 +136,9 @@ function pintarFila({ segmentos, x, y, avance, alto, tam, f }) {
  * Salida de winfetch: título usuario@EQUIPO ([Environment]::UserName y $env:COMPUTERNAME, que
  * Windows da en mayúsculas), guiones del mismo largo, "Clave: valor", línea vacía y la barra
  * de colores (8 normales y 8 brillantes, de 3 celdas cada uno).
- * Datos: solo lo que el owner aprobó (sin edad, fechas ni empresas). Los valores largos siguen
- * en la línea de abajo, alineados con el valor, para que la tarjeta sea angosta.
+ * Datos: solo lo que el owner aprobó (sin edad, fechas ni empresas). En escritorio cada dato va en
+ * una sola línea; en celular (`partido`) los valores largos siguen en la línea de abajo, alineados
+ * con el valor, para que la tarjeta sea angosta.
  */
 const USUARIO = "david";
 const EQUIPO = "PUEBLA";
@@ -148,22 +149,22 @@ const BARRA_COLORES = [
   ["#4d2114", "#7f2208", "#8f3418", "#c73a12", "#e0552c", "#ff6a3d", "#ff8a63", "#f0c4b2"],
 ];
 
-function datosWinfetch() {
+function datosWinfetch({ partido }) {
   const par = (clave, valor) => [[clave, "ta", "m6"], [": ", "tx", "m4"], [valor, "tx", "m4"]];
   const sigue = (clave, valor) => [[" ".repeat([...clave].length + 2) + valor, "tx", "m4"]];
+  /* Valor en dos partes: juntas en una línea o, si va partido, la segunda en la línea de abajo. */
+  const parLargo = (clave, inicio, resto, union) =>
+    partido ? [par(clave, inicio), sigue(clave, resto)] : [par(clave, inicio + union + resto)];
   return [
     [[USUARIO, "ta", "m6"], ["@", "tx", "m4"], [EQUIPO, "ta", "m6"]],
     [["-".repeat(USUARIO.length + 1 + EQUIPO.length), "tx", "m4"]],
     par("OS", "Windows 11"),
     par("Shell", "PowerShell"),
     par("Editor", "VS Code"),
-    par("Stack", persona.stack.slice(0, 3).join(" · ")),
-    sigue("Stack", persona.stack.slice(3).join(" · ")),
+    ...parLargo("Stack", persona.stack.slice(0, 3).join(" · "), persona.stack.slice(3).join(" · "), " · "),
     par("Bases de datos", "SQL Server"),
-    par("Proyectos actuales", "StockPilot"),
-    sigue("Proyectos actuales", "CartaPorteGuard"),
-    par("Uptime", "desde los 10 años"),
-    sigue("Uptime", "(soporte técnico con mi papá)"),
+    ...parLargo("Proyectos actuales", "StockPilot", "CartaPorteGuard", " · "),
+    ...parLargo("Uptime", "desde los 10 años", "(soporte técnico con mi papá)", " "),
     par("Portfolio", persona.dominio),
     [],
     ...BARRA_COLORES.map((barra) => ({ barra })),
@@ -175,16 +176,18 @@ const columnasDe = (contenido) =>
   contenido.barra ? contenido.barra.length * 3 : contenido.reduce((n, [s]) => n + [...s].length, 0);
 
 /*
- * Escritorio: logo a la izquierda y datos a la derecha; el README la muestra a su tamaño
- * natural (W px), más o menos al 60 % de la columna. Celular: logo arriba y datos abajo.
+ * Escritorio: apaisada (cerca de 2:1), logo a la izquierda y datos a la derecha; el README la
+ * muestra a su tamaño natural (W px). Celular: logo arriba y datos abajo.
+ * `ascenso`: parte de la celda sobre la línea base; en escritorio da píxeles enteros (16 × 0.75)
+ * para que no se vean costuras entre las filas del logo.
  */
 const FORMATOS_TERMINAL = {
   escritorio: {
-    W: 508, barra: 32, tam: 13.5, lh: 17, padX: 19, padTop: 26, padBottom: 18, apilado: false,
+    W: 656, barra: 32, tam: 13.5, lh: 16, ascenso: 0.75, padX: 19, padTop: 25, padBottom: 16, apilado: false,
     pestana: 150, fb: 11.5, control: { borde: 20, paso: 38, lado: 9 },
   },
   movil: {
-    W: 440, barra: 34, tam: 15, lh: 19, padX: 18, padTop: 30, padBottom: 22, apilado: true,
+    W: 440, barra: 34, tam: 15, lh: 19, ascenso: 0.74, padX: 18, padTop: 30, padBottom: 22, apilado: true,
     pestana: 168, fb: 12, control: { borde: 22, paso: 44, lado: 10 },
   },
 };
@@ -204,7 +207,7 @@ async function terminal(nombreTema, formato) {
 
   // Filas de salida: cada una es una lista de [x en columnas, contenido].
   const logo = LOGO.map((segs) => segs.map(([s, cl]) => [s, cl, "m4"]));
-  const datos = datosWinfetch();
+  const datos = datosWinfetch({ partido: c.apilado });
   const filas = [];
   if (c.apilado) {
     logo.forEach((segs) => filas.push([[0, segs]]));
@@ -235,7 +238,7 @@ async function terminal(nombreTema, formato) {
 
   const totalFilas = 2 + filas.length + 2; // prompt, vacía, salida…, vacía, prompt
   const baseY = (k) => c.barra + c.padTop + k * lh;
-  const arribaDe = (k) => r1(baseY(k) - lh * 0.74);
+  const arribaDe = (k) => r1(baseY(k) - lh * c.ascenso);
   const H = r1(baseY(totalFilas - 1) + c.padBottom);
   const partes = [];
   let css = `.tx{fill:${TERMINAL.txt}}.tm{fill:${TERMINAL.mut}}.ta{fill:${TERMINAL.acc}}`;
@@ -311,7 +314,7 @@ async function terminal(nombreTema, formato) {
         continue;
       }
       if (!contenido.length) continue;
-      dentro.push(pintarFila({ segmentos: contenido, x, y, avance, alto: lh, tam, f }));
+      dentro.push(pintarFila({ segmentos: contenido, x, y, avance, alto: lh, ascenso: c.ascenso, tam, f }));
     }
     if (dentro.length) partes.push(`<g class="f${i}">${dentro.join("")}</g>`);
   });
