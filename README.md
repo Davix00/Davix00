@@ -18,35 +18,55 @@ Desarrollador full stack en Puebla, México. Construyo software de compras, inve
 
 ## § 01 · Proyectos destacados
 
+<table align="left">
+<tr>
+<td width="412" height="430" valign="top">
+
 ### [StockPilot](https://github.com/Davix00/StockPilot)
+
+<p>
+  <a href="https://github.com/Davix00/StockPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.svg"><img alt="StockPilot, API de compras e inventario. Qué comprar, cuándo y cuánto: clasificación ABC, ideal de compra, cálculo paso a paso y órdenes de compra." src="assets/stockpilot-claro.svg" width="100%"></picture></a>
+</p>
 
 API de compras e inventario: sugiere qué comprar, cuándo y cuánto, y explica cada cálculo paso a paso.
 
-<p>
-  <a href="https://github.com/Davix00/StockPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.svg"><img alt="StockPilot, API de compras e inventario. Qué comprar, cuándo y cuánto: clasificación ABC, ideal de compra, cálculo paso a paso y órdenes de compra." src="assets/stockpilot-claro.svg" width="508"></picture></a>
-</p>
+`ASP.NET Core` `.NET 10` `Dapper` `T-SQL`
 
-`ASP.NET Core` `.NET 10` `Dapper` `T-SQL` · [![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [Ver código ↗](https://github.com/Davix00/StockPilot)
+[![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [Ver código ↗](https://github.com/Davix00/StockPilot)
 
----
+</td>
+</tr>
+</table>
+
+<table align="left">
+<tr>
+<td width="412" height="430" valign="top">
 
 ### [CartaPorteGuard](https://cartaporteguard.vercel.app)
 
-Herramienta web para la Carta Porte 3.1: sugiere claves SAT y valida tus listas sin subir archivos.
-
 <p>
-  <a href="https://cartaporteguard.vercel.app"><img alt="Vista previa de CartaPorteGuard: clasifica, valida y timbra sin sustos" src="https://cartaporteguard.vercel.app/og.png" width="508"></a>
+  <a href="https://cartaporteguard.vercel.app"><img alt="Vista previa de CartaPorteGuard: clasifica, valida y timbra sin sustos" src="https://cartaporteguard.vercel.app/og.png" width="100%"></a>
 </p>
 
-`React 19` `TypeScript` `Vite` `Web Workers` · [![CI](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml) · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
+Herramienta web para la Carta Porte 3.1: sugiere claves SAT y valida tus listas sin subir archivos.
 
----
+`React 19` `TypeScript` `Vite` `Web Workers`
+
+[![CI](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml) · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
+
+</td>
+</tr>
+</table>
+
+<br clear="all">
 
 ### [Portfolio](https://www.davidgalaviz.com)
 
 Mi CV en forma de comprobante: experiencia, proyectos y contacto.
 
-`Next.js` `TypeScript` `Tailwind CSS` · [davidgalaviz.com ↗](https://www.davidgalaviz.com)
+`Next.js` `TypeScript` `Tailwind CSS`
+
+[davidgalaviz.com ↗](https://www.davidgalaviz.com)
 
 ## § 02 · Actividad
 
