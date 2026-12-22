@@ -1,0 +1,44 @@
+# Camioncito de entregas sobre la cuadrícula de contribuciones, con un generador propio
+# (scripts/camioncito.mjs, sin dependencias), en claro y oscuro, escritorio y celular, publicado en
+# la rama `output` (carpeta camioncito/). Lee el calendario público de la API GraphQL de GitHub.
+name: Camioncito de entregas
+
+on:
+  schedule:
+    - cron: "47 6 * * *" # diario, 00:47 en Puebla (UTC−6)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/camioncito.yml
+      - scripts/camioncito.mjs
+      - scripts/lib/**
+      - scripts/publicar-output.sh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: camioncito
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # Si la API no devuelve el calendario (o viene vacío), el script termina con error y no se
+      # publica nada: en la rama output se queda la imagen anterior.
+      - name: Generar el camioncito
+        run: node scripts/camioncito.mjs --usuario "${{ github.repository_owner }}" --salida dist/camioncito
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar en la rama output
+        run: bash scripts/publicar-output.sh dist/camioncito camioncito

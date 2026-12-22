@@ -3,7 +3,8 @@
   https://www.davidgalaviz.com. Todas las imágenes son SVG propios, en claro/oscuro y en
   versión de celular:
     - assets/*.svg: se generan con `node scripts/generar.mjs`.
-    - Rama output: culebrita, que genera a diario el workflow de .github/workflows.
+    - Rama output: camioncito (y culebrita, que se conserva para comparar), que generan a diario
+      los workflows de .github/workflows.
 -->
 
 Desarrollador full stack en Puebla, México. Construyo software de compras, inventario y Carta Porte con **.NET, C# y SQL Server**, y herramientas web con **React y TypeScript**. Creador de [CartaPorteGuard](https://cartaporteguard.vercel.app).
@@ -34,8 +35,10 @@ Desarrollador full stack en Puebla, México. Construyo software de compras, inve
 ## § 02 · Actividad
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/culebrita/culebrita-oscuro.svg">
-  <img alt="Culebrita que recorre y se come la cuadrícula de contribuciones de GitHub." src="https://raw.githubusercontent.com/Davix00/Davix00/output/culebrita/culebrita-claro.svg" width="100%">
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-movil-oscuro.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-movil-claro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-oscuro.svg">
+  <img alt="Camioncito de reparto que recorre la cuadrícula de contribuciones de GitHub y deja una pila de paquetes en cada día con contribuciones públicas." src="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-claro.svg" width="100%">
 </picture>
 
 ## § 03 · Contacto

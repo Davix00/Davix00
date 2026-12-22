@@ -1,0 +1,17 @@
+{
+  "descripcion": "Calendario público de contribuciones (formato compacto) para generar el camioncito sin red: node scripts/camioncito.mjs --datos scripts/datos/calendario-ejemplo.json",
+  "desde": "2025-12-21",
+  "hasta": "2026-12-21",
+  "dias": {
+    "2026-06-01": 2,
+    "2026-06-03": 4,
+    "2026-06-08": 2,
+    "2026-07-24": 1,
+    "2026-12-15": 18,
+    "2026-12-16": 27,
+    "2026-12-17": 24,
+    "2026-12-19": 2,
+    "2026-12-20": 60,
+    "2026-12-21": 7
+  }
+}
