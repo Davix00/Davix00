@@ -12,7 +12,7 @@ Desarrollador full stack en Puebla, México. Construyo software de compras, inve
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/terminal-movil-oscuro.svg">
   <source media="(max-width: 600px)" srcset="assets/terminal-movil-claro.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-oscuro.svg">
-  <img alt="Terminal de PowerShell con winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Bases de datos: SQL Server. Proyecto actual: CartaPorteGuard. Uptime: desde los 10 años (soporte técnico con mi papá). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="508">
+  <img alt="Terminal de PowerShell con winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Bases de datos: SQL Server. Proyectos actuales: StockPilot y CartaPorteGuard. Uptime: desde los 10 años (soporte técnico con mi papá). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="508">
 </picture>
 
 ## § 01 · Proyectos destacados

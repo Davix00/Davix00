@@ -160,7 +160,8 @@ function datosWinfetch() {
     par("Stack", persona.stack.slice(0, 3).join(" · ")),
     sigue("Stack", persona.stack.slice(3).join(" · ")),
     par("Bases de datos", "SQL Server"),
-    par("Proyecto actual", "CartaPorteGuard"),
+    par("Proyectos actuales", "StockPilot"),
+    sigue("Proyectos actuales", "CartaPorteGuard"),
     par("Uptime", "desde los 10 años"),
     sigue("Uptime", "(soporte técnico con mi papá)"),
     par("Portfolio", persona.dominio),
@@ -333,7 +334,7 @@ async function terminal(nombreTema, formato) {
     "Editor: VS Code",
     `Stack: ${persona.stack.join(", ")}`,
     "Bases de datos: SQL Server",
-    "Proyecto actual: CartaPorteGuard",
+    "Proyectos actuales: StockPilot, CartaPorteGuard",
     "Uptime: desde los 10 años (soporte técnico con mi papá)",
     `Portfolio: ${persona.dominio}`,
   ].join("; ");
