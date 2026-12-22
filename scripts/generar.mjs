@@ -162,9 +162,9 @@ function datosWinfetch({ partido }) {
     par("Shell", "PowerShell"),
     par("Editor", "VS Code"),
     ...parLargo("Stack", persona.stack.slice(0, 3).join(" · "), persona.stack.slice(3).join(" · "), " · "),
-    par("Bases de datos", "SQL Server"),
-    ...parLargo("Proyectos actuales", "StockPilot", "CartaPorteGuard", " · "),
-    ...parLargo("Uptime", "desde los 10 años", "(soporte técnico con mi papá)", " "),
+    par("Databases", "SQL Server"),
+    ...parLargo("Current projects", "StockPilot", "CartaPorteGuard", " · "),
+    ...parLargo("Uptime", "since age 10", "(tech support with my dad)", " "),
     par("Portfolio", persona.dominio),
     [],
     ...BARRA_COLORES.map((barra) => ({ barra })),
@@ -336,35 +336,35 @@ async function terminal(nombreTema, formato) {
     "Shell: PowerShell",
     "Editor: VS Code",
     `Stack: ${persona.stack.join(", ")}`,
-    "Bases de datos: SQL Server",
-    "Proyectos actuales: StockPilot, CartaPorteGuard",
-    "Uptime: desde los 10 años (soporte técnico con mi papá)",
+    "Databases: SQL Server",
+    "Current projects: StockPilot, CartaPorteGuard",
+    "Uptime: since age 10 (tech support with my dad)",
     `Portfolio: ${persona.dominio}`,
   ].join("; ");
   return documento({
     ancho: W,
     alto: H,
-    titulo: `Terminal: winfetch de ${USUARIO}@${EQUIPO}`,
-    descripcion: `Ventana de PowerShell que ejecuta winfetch. Logo ASCII de un comprobante con las iniciales DG. ${resumen}.`,
+    titulo: `Terminal: winfetch on ${USUARIO}@${EQUIPO}`,
+    descripcion: `PowerShell window running winfetch. ASCII logo of a receipt with the initials DG. ${resumen}.`,
     css,
     cuerpo: partes.join("\n"),
     fuentes: f,
   });
 }
 
-/* ───────────────────────── StockPilot (anexo) ───────────────────────── */
+/* ───────────────────────── StockPilot ───────────────────────── */
 
 /*
- * Vista previa de StockPilot para "Proyectos destacados": las rutas reales de la API en el
+ * Vista previa de StockPilot para "Featured projects": las rutas reales de la API en el
  * orden en que las usa un comprador, como renglones de un comprobante. Sin cifras ni animación:
  * se lee completa en cualquier visor.
  * Mismo ancho que la vista previa de CartaPorteGuard; en celular se ajusta a la columna.
  */
 const RUTAS_STOCKPILOT = [
-  { metodo: "POST", ruta: "/abc/recalculate", concepto: "Clasificación ABC" },
-  { metodo: "POST", ruta: "/purchase-targets/recalculate", concepto: "Ideal de compra" },
-  { metodo: "GET", ruta: "/purchase-targets/{branchId}/{productId}", concepto: "Paso a paso" },
-  { metodo: "POST", ruta: "/purchase-orders/suggest", concepto: "Órdenes de compra" },
+  { metodo: "POST", ruta: "/abc/recalculate", concepto: "ABC classification" },
+  { metodo: "POST", ruta: "/purchase-targets/recalculate", concepto: "Purchase targets" },
+  { metodo: "GET", ruta: "/purchase-targets/{branchId}/{productId}", concepto: "Step by step" },
+  { metodo: "POST", ruta: "/purchase-orders/suggest", concepto: "Purchase orders" },
 ];
 
 async function stockpilot(nombreTema) {
@@ -387,10 +387,10 @@ async function stockpilot(nombreTema) {
   const partes = [
     `<rect class="paper" width="${W}" height="${H}"/>`,
     reticula({ x0: M, x1, y0: 0, y1: H, medianil: 10 }),
-    `<text x="${M}" y="${yLbl}" font-size="${lbl}" class="m5 accent lbl">${f.usar("m5", "ANEXO · STOCKPILOT")}</text>`,
-    `<text x="${x1}" y="${yLbl}" font-size="${lbl}" text-anchor="end" class="m5 muted lbl">${f.usar("m5", "API DE COMPRAS E INVENTARIO")}</text>`,
+    `<text x="${M}" y="${yLbl}" font-size="${lbl}" class="m5 accent lbl">${f.usar("m5", "STOCKPILOT")}</text>`,
+    `<text x="${x1}" y="${yLbl}" font-size="${lbl}" text-anchor="end" class="m5 muted lbl">${f.usar("m5", "PURCHASING AND INVENTORY API")}</text>`,
     `<rect class="ink" x="${M}" y="${yTinta}" width="${x1 - M}" height="2"/>`,
-    `<text x="${M - 1}" y="${yTitulo}" font-size="${titulo}" letter-spacing="-0.02em" class="d8 ink">${f.usar("d8", "Qué comprar, cuándo y cuánto")}</text>`,
+    `<text x="${M - 1}" y="${yTitulo}" font-size="${titulo}" letter-spacing="-0.02em" class="d8 ink">${f.usar("d8", "What to buy, when, and how much")}</text>`,
   ];
 
   const avance = tam * AVANCE_MONO;
@@ -412,7 +412,7 @@ async function stockpilot(nombreTema) {
 
   partes.push(
     `<rect class="rule" x="${M}" y="${yPieRegla}" width="${x1 - M}" height="1"/>`,
-    `<text x="${M}" y="${yPie}" font-size="11" class="m4 muted">${f.usar("m4", "Los cálculos son procedimientos almacenados en T-SQL")}</text>`,
+    `<text x="${M}" y="${yPie}" font-size="11" class="m4 muted">${f.usar("m4", "Calculations run in T-SQL stored procedures")}</text>`,
     `<rect class="borde" x=".5" y=".5" width="${W - 1}" height="${H - 1}"/>`,
   );
 
@@ -420,8 +420,8 @@ async function stockpilot(nombreTema) {
   return documento({
     ancho: W,
     alto: H,
-    titulo: "StockPilot: API de compras e inventario",
-    descripcion: `Qué comprar, cuándo y cuánto. ${resumen}. Los cálculos son procedimientos almacenados en T-SQL.`,
+    titulo: "StockPilot: purchasing and inventory API",
+    descripcion: `What to buy, when, and how much. ${resumen}. Calculations run in T-SQL stored procedures.`,
     css: cssTema(t),
     cuerpo: partes.join("\n"),
     fuentes: f,
@@ -464,7 +464,7 @@ async function boton(nombreTema, b) {
     ancho: W,
     alto: H,
     titulo: `${b.etiqueta}: ${b.valor}`,
-    descripcion: `Botón de enlace a ${b.etiqueta.toLowerCase()} (${b.valor}).`,
+    descripcion: `Link button: ${b.etiqueta.toLowerCase()} (${b.valor}).`,
     css: cssTema(t),
     cuerpo: partes.join("\n"),
     fuentes: f,

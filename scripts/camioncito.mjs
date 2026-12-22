@@ -149,7 +149,7 @@ function validar(semanas, origen) {
 /** Cajas de una pila: escala logarítmica (1 → 1, 2 → 2, 4 → 3, 7 → 4, 18 → 5, 60 → 6), tope 7. */
 export const cajasPorDia = (n) => (n > 0 ? Math.min(7, 1 + Math.round(0.9 * Math.log2(n))) : 0);
 
-const MESES = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
+const MESES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
 /* Medidas en celdas (1 celda = 1 día). x: semanas (este), y: días (sur, hacia quien mira), z: alto. */
 const CAJA = { alto: 0.5, a: [0.68, 0.66], b: [0.6, 0.62] };
@@ -553,23 +553,20 @@ async function escena({ semanasTodas, tema, formato }) {
   const tamLbl = formato === "movil" ? 11 : 12;
   const meses = Math.round((N * 7) / 30.4);
   partes.push(
-    `<text x="${M}" y="38" font-size="${tamLbl}" class="m5 accent lbl">${f.usar("m5", formato === "movil" ? "ANEXO · ENTREGAS" : "ANEXO · BITÁCORA DE ENTREGAS")}</text>`,
-    `<text x="${x1}" y="38" font-size="${tamLbl}" text-anchor="end" class="m5 muted lbl">${f.usar("m5", meses >= 12 ? "ÚLTIMOS 12 MESES" : `ÚLTIMOS ${meses} MESES`)}</text>`,
+    `<text x="${M}" y="38" font-size="${tamLbl}" class="m5 accent lbl">${f.usar("m5", formato === "movil" ? "DELIVERIES" : "DELIVERY LOG")}</text>`,
+    `<text x="${x1}" y="38" font-size="${tamLbl}" text-anchor="end" class="m5 muted lbl">${f.usar("m5", meses >= 12 ? "LAST 12 MONTHS" : `LAST ${meses} MONTHS`)}</text>`,
     `<rect class="ink" x="${M}" y="50" width="${x1 - M}" height="2"/>`,
     `<rect class="rule" x="${M}" y="${yRegla}" width="${x1 - M}" height="1"/>`,
-    `<text x="${M}" y="${yPie}" font-size="${formato === "movil" ? 10.5 : 12}" class="m4 muted">${f.usar("m4", "Cada pila es un día con contribuciones públicas")}</text>`,
+    `<text x="${M}" y="${yPie}" font-size="${formato === "movil" ? 10.5 : 12}" class="m4 muted">${f.usar("m4", "Each stack is a day with public contributions")}</text>`,
   );
-  if (formato !== "movil") {
-    partes.push(`<text x="${x1}" y="${yPie}" font-size="12" text-anchor="end" class="m4 muted">${f.usar("m4", "Se genera a diario con GitHub Actions")}</text>`);
-  }
   partes.push(`<rect class="borde" x=".5" y=".5" width="${W - 1}" height="${H - 1}"/>`);
 
   const svg = await documento({
     ancho: W,
     alto: H,
-    titulo: "Camioncito de entregas",
+    titulo: "Delivery truck",
     descripcion:
-      "Patio isométrico con la cuadrícula de contribuciones de GitHub como piso. Un camioncito de reparto recorre el año y deja una pila de paquetes en cada día con contribuciones públicas; la altura de cada pila crece con las contribuciones de ese día.",
+      "Isometric yard with the GitHub contribution grid as its floor. A small delivery truck drives through the year and drops a stack of packages on each day with public contributions; the more contributions that day, the taller the stack.",
     css,
     cuerpo: [`<defs>${defs.join("")}</defs>`, ...partes].join("\n"),
     fuentes: f,

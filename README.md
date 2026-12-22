@@ -10,16 +10,16 @@
   GitHub reemplaza el media de las fuentes oscuras (se pierde el ancho) y gana la primera.
 -->
 
-Desarrollador full stack en Puebla, México. Construyo software de compras, inventario y Carta Porte con **.NET, C# y SQL Server**, y herramientas web con **React y TypeScript**. Creador de [CartaPorteGuard](https://cartaporteguard.vercel.app).
+Full stack developer in Puebla, Mexico. I build purchasing, inventory, and Carta Porte (Mexico's digital bill of lading) software with **.NET, C#, and SQL Server**, and web tools with **React and TypeScript**. Creator of [CartaPorteGuard](https://cartaporteguard.vercel.app).
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/terminal-oscuro.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-movil-oscuro.svg">
   <source media="(max-width: 600px)" srcset="assets/terminal-movil-claro.svg">
-  <img alt="Terminal de PowerShell con winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Bases de datos: SQL Server. Proyectos actuales: StockPilot y CartaPorteGuard. Uptime: desde los 10 años (soporte técnico con mi papá). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="656">
+  <img alt="PowerShell terminal running winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Databases: SQL Server. Current projects: StockPilot and CartaPorteGuard. Uptime: since age 10 (tech support with my dad). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="656">
 </picture>
 
-## § 01 · Proyectos destacados
+## § 01 · Featured projects
 
 <table align="left">
 <tr>
@@ -28,14 +28,14 @@ Desarrollador full stack en Puebla, México. Construyo software de compras, inve
 ### [StockPilot](https://github.com/Davix00/StockPilot)
 
 <p>
-  <a href="https://github.com/Davix00/StockPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.svg"><img alt="StockPilot, API de compras e inventario. Qué comprar, cuándo y cuánto: clasificación ABC, ideal de compra, cálculo paso a paso y órdenes de compra." src="assets/stockpilot-claro.svg" width="100%"></picture></a>
+  <a href="https://github.com/Davix00/StockPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.svg"><img alt="StockPilot, purchasing and inventory API. What to buy, when, and how much: endpoints for ABC classification, purchase targets, step-by-step calculations, and purchase orders." src="assets/stockpilot-claro.svg" width="100%"></picture></a>
 </p>
 
-API de compras e inventario: sugiere qué comprar, cuándo y cuánto, y explica cada cálculo paso a paso.
+Purchasing and inventory API: suggests what to buy, when, and how much, and explains every step.
 
 `ASP.NET Core` `.NET 10` `Dapper` `T-SQL`
 
-[![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [Ver código ↗](https://github.com/Davix00/StockPilot)
+[![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [View code ↗](https://github.com/Davix00/StockPilot)
 
 </td>
 </tr>
@@ -48,14 +48,14 @@ API de compras e inventario: sugiere qué comprar, cuándo y cuánto, y explica 
 ### [CartaPorteGuard](https://cartaporteguard.vercel.app)
 
 <p>
-  <a href="https://cartaporteguard.vercel.app"><img alt="Vista previa de CartaPorteGuard: clasifica, valida y timbra sin sustos" src="https://cartaporteguard.vercel.app/og.png" width="100%"></a>
+  <a href="https://cartaporteguard.vercel.app"><img alt="CartaPorteGuard preview (in Spanish): classify, validate, and stamp without surprises" src="https://cartaporteguard.vercel.app/og.png" width="100%"></a>
 </p>
 
-Herramienta web para la Carta Porte 3.1: sugiere claves SAT y valida tus listas sin subir archivos.
+Web tool for Carta Porte 3.1: suggests SAT codes and validates your lists without uploading files.
 
 `React 19` `TypeScript` `Vite` `Web Workers`
 
-[![CI](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml) · [Ver demo ↗](https://cartaporteguard.vercel.app) · [Ver código ↗](https://github.com/Davix00/CartaPorteGuard)
+[![CI](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml) · [Live demo ↗](https://cartaporteguard.vercel.app) · [View code ↗](https://github.com/Davix00/CartaPorteGuard)
 
 </td>
 </tr>
@@ -63,27 +63,27 @@ Herramienta web para la Carta Porte 3.1: sugiere claves SAT y valida tus listas 
 
 <br clear="all">
 
-### [Portfolio](https://www.davidgalaviz.com)
+### [Portfolio](https://www.davidgalaviz.com/en)
 
-Mi CV en forma de comprobante: experiencia, proyectos y contacto.
+My resume as a website: experience, projects, and contact.
 
 `Next.js` `TypeScript` `Tailwind CSS`
 
-[davidgalaviz.com ↗](https://www.davidgalaviz.com)
+[davidgalaviz.com ↗](https://www.davidgalaviz.com/en)
 
-## § 02 · Actividad
+## § 02 · Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-oscuro.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-movil-oscuro.svg">
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-movil-claro.svg">
-  <img alt="Camioncito de reparto que recorre la cuadrícula de contribuciones de GitHub y deja una pila de paquetes en cada día con contribuciones públicas." src="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-claro.svg" width="100%">
+  <img alt="Small delivery truck that drives along the GitHub contribution grid and drops a stack of packages on each day with public contributions." src="https://raw.githubusercontent.com/Davix00/Davix00/output/camioncito/camioncito-claro.svg" width="100%">
 </picture>
 
-## § 03 · Contacto
+## § 03 · Contact
 
 <p>
-  <a href="https://www.davidgalaviz.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-portfolio-oscuro.svg"><img alt="Portfolio: davidgalaviz.com" src="assets/boton-portfolio-claro.svg" height="44"></picture></a>
+  <a href="https://www.davidgalaviz.com/en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-portfolio-oscuro.svg"><img alt="Portfolio: davidgalaviz.com" src="assets/boton-portfolio-claro.svg" height="44"></picture></a>
   <a href="https://www.linkedin.com/in/davidgalavizgarcia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-linkedin-oscuro.svg"><img alt="LinkedIn: davidgalavizgarcia" src="assets/boton-linkedin-claro.svg" height="44"></picture></a>
   <a href="https://cartaporteguard.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-cartaporteguard-oscuro.svg"><img alt="CartaPorteGuard: demo" src="assets/boton-cartaporteguard-claro.svg" height="44"></picture></a>
 </p>
