@@ -51,7 +51,7 @@ Purchasing and inventory API: suggests what to buy, when, and how much, and expl
   <a href="https://cartaporteguard.vercel.app"><img alt="CartaPorteGuard preview (in Spanish): classify, validate, and stamp without surprises" src="https://cartaporteguard.vercel.app/og.png" width="100%"></a>
 </p>
 
-Web tool for Carta Porte 3.1: suggests SAT codes and validates your lists without uploading files.
+Web tool for Carta Porte 3.1: suggests product codes and validates your lists without uploading files.
 
 `React 19` `TypeScript` `Vite` `Web Workers`
 
