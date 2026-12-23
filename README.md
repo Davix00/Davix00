@@ -10,7 +10,7 @@
   GitHub reemplaza el media de las fuentes oscuras (se pierde el ancho) y gana la primera.
 -->
 
-Full stack developer in Puebla, Mexico. I build purchasing, inventory, and Carta Porte (Mexico's digital bill of lading) software with **.NET, C#, and SQL Server**, and web tools with **React and TypeScript**. Creator of [CartaPorteGuard](https://cartaporteguard.vercel.app).
+Full stack developer in Puebla, Mexico. I build purchasing, inventory, and Carta Porte (Mexico's digital bill of lading) software with **.NET, C#, and SQL Server**, and web tools with **React and TypeScript**. Creator of [CartaPorteGuard](https://cartaporteguard.davidgalaviz.com).
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/terminal-oscuro.svg">
@@ -45,17 +45,17 @@ Purchasing and inventory API: suggests what to buy, when, and how much, and expl
 <tr>
 <td width="412" height="430" valign="top">
 
-### [CartaPorteGuard](https://cartaporteguard.vercel.app)
+### [CartaPorteGuard](https://cartaporteguard.davidgalaviz.com)
 
 <p>
-  <a href="https://cartaporteguard.vercel.app"><img alt="CartaPorteGuard preview (in Spanish): classify, validate, and stamp without surprises" src="https://cartaporteguard.vercel.app/og.png" width="100%"></a>
+  <a href="https://cartaporteguard.davidgalaviz.com"><img alt="CartaPorteGuard preview (in Spanish): classify, validate, and stamp without surprises" src="https://cartaporteguard.davidgalaviz.com/og.png" width="100%"></a>
 </p>
 
 Web tool for Carta Porte 3.1: suggests product codes and validates your lists without uploading files.
 
 `React 19` `TypeScript` `Vite` `Web Workers`
 
-[![CI](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml) · [Live demo ↗](https://cartaporteguard.vercel.app) · [View code ↗](https://github.com/Davix00/CartaPorteGuard)
+[![CI](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/CartaPorteGuard/actions/workflows/ci.yml) · [Live demo ↗](https://cartaporteguard.davidgalaviz.com) · [View code ↗](https://github.com/Davix00/CartaPorteGuard)
 
 </td>
 </tr>
@@ -85,5 +85,5 @@ My resume as a website: experience, projects, and contact.
 <p>
   <a href="https://www.davidgalaviz.com/en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-portfolio-oscuro.svg"><img alt="Portfolio: davidgalaviz.com" src="assets/boton-portfolio-claro.svg" height="44"></picture></a>
   <a href="https://www.linkedin.com/in/davidgalavizgarcia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-linkedin-oscuro.svg"><img alt="LinkedIn: davidgalavizgarcia" src="assets/boton-linkedin-claro.svg" height="44"></picture></a>
-  <a href="https://cartaporteguard.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-cartaporteguard-oscuro.svg"><img alt="CartaPorteGuard: demo" src="assets/boton-cartaporteguard-claro.svg" height="44"></picture></a>
+  <a href="https://cartaporteguard.davidgalaviz.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-cartaporteguard-oscuro.svg"><img alt="CartaPorteGuard: demo" src="assets/boton-cartaporteguard-claro.svg" height="44"></picture></a>
 </p>
