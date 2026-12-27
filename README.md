@@ -16,7 +16,16 @@
 
 Full stack developer in Puebla, Mexico. I build purchasing, inventory, and Carta Porte (Mexico's digital bill of lading) software with **.NET, C#, and SQL Server**, and web tools with **React and TypeScript**. Creator of [CartaPorteGuard](https://cartaporteguard.davidgalaviz.com).
 
-## § 01 · Featured projects
+## § 01 · About
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/terminal-oscuro.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-movil-oscuro.svg">
+  <source media="(max-width: 600px)" srcset="assets/terminal-movil-claro.svg">
+  <img alt="PowerShell terminal running winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Databases: SQL Server. Current projects: StockPilot and CartaPorteGuard. Uptime: since age 10 (tech support with my dad). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="656">
+</picture>
+
+## § 02 · Featured projects
 
 <p><a href="https://cartaporteguard.davidgalaviz.com"><picture>
   <source media="(prefers-color-scheme: dark) and (min-width: 1012px)" srcset="assets/cartaporteguard-oscuro.svg">
@@ -74,15 +83,6 @@ My resume as a website: experience, projects, and contact.
 </table>
 
 <br clear="all">
-
-## § 02 · About
-
-<picture>
-  <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/terminal-oscuro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-movil-oscuro.svg">
-  <source media="(max-width: 600px)" srcset="assets/terminal-movil-claro.svg">
-  <img alt="PowerShell terminal running winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Databases: SQL Server. Current projects: StockPilot and CartaPorteGuard. Uptime: since age 10 (tech support with my dad). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="656">
-</picture>
 
 ## § 03 · Activity
 
