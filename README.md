@@ -27,17 +27,17 @@ Full stack developer in Puebla, Mexico. I build purchasing, inventory, and Carta
 <tr>
 <td width="412" height="430" valign="top">
 
-### [StockPilot](https://github.com/Davix00/StockPilot)
+### [StockPilot](https://stockpilot.lemonrock-21c67443.centralus.azurecontainerapps.io)
 
 <p>
-  <a href="https://github.com/Davix00/StockPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.webp"><img alt="StockPilot web app, detail of a suggested purchase: buy 620 units of the air spring ASP-61606 from Folded Crane Auto Parts for $107,700. A bar shows 628 on hand, 0 on the way, 620 missing, and the reorder point at 1,153." src="assets/stockpilot-claro.webp" width="100%"></picture></a>
+  <a href="https://stockpilot.lemonrock-21c67443.centralus.azurecontainerapps.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.webp"><img alt="StockPilot web app, detail of a suggested purchase: buy 620 units of the air spring ASP-61606 from Folded Crane Auto Parts for $107,700. A bar shows 628 on hand, 0 on the way, 620 missing, and the reorder point at 1,153." src="assets/stockpilot-claro.webp" width="100%"></picture></a>
 </p>
 
 Purchasing and inventory web app: suggests what to buy, when, and how much, and explains why.
 
 `.NET 10` `SQL Server` `React` `TypeScript`
 
-[![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [View code ↗](https://github.com/Davix00/StockPilot)
+[![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [Live demo ↗](https://stockpilot.lemonrock-21c67443.centralus.azurecontainerapps.io) · [View code ↗](https://github.com/Davix00/StockPilot)
 
 </td>
 </tr>
