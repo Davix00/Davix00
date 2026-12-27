@@ -1,8 +1,10 @@
 <!--
   Perfil de GitHub de David Galavíz García, con el sistema de diseño "Comprobante" de
-  https://www.davidgalaviz.com. Todas las imágenes son SVG propios, en claro/oscuro y en
-  versión de celular:
+  https://www.davidgalaviz.com. Las imágenes propias van en claro/oscuro; la terminal y el
+  camioncito, también en versión de celular:
     - assets/*.svg: se generan con `node scripts/generar.mjs`.
+    - assets/stockpilot-*.webp: capturas reales de la app web (What to buy, detalle de un producto),
+      a 800x418: el doble de los 386 px a los que se ven y la proporción de la imagen de al lado (1200x627).
     - Rama output: camioncito (y culebrita, que se conserva para comparar), que generan a diario
       los workflows de .github/workflows.
 
@@ -28,12 +30,12 @@ Full stack developer in Puebla, Mexico. I build purchasing, inventory, and Carta
 ### [StockPilot](https://github.com/Davix00/StockPilot)
 
 <p>
-  <a href="https://github.com/Davix00/StockPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.svg"><img alt="StockPilot, purchasing and inventory API. What to buy, when, and how much: endpoints for ABC classification, purchase targets, step-by-step calculations, and purchase orders." src="assets/stockpilot-claro.svg" width="100%"></picture></a>
+  <a href="https://github.com/Davix00/StockPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stockpilot-oscuro.webp"><img alt="StockPilot web app, detail of a suggested purchase: buy 620 units of the air spring ASP-61606 from Folded Crane Auto Parts for $107,700. A bar shows 628 on hand, 0 on the way, 620 missing, and the reorder point at 1,153." src="assets/stockpilot-claro.webp" width="100%"></picture></a>
 </p>
 
-Purchasing and inventory API: suggests what to buy, when, and how much, and explains every step.
+Purchasing and inventory web app: suggests what to buy, when, and how much, and explains why.
 
-`ASP.NET Core` `.NET 10` `Dapper` `T-SQL`
+`.NET 10` `SQL Server` `React` `TypeScript`
 
 [![CI](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Davix00/StockPilot/actions/workflows/ci.yml) · [View code ↗](https://github.com/Davix00/StockPilot)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Genera los SVG estáticos del perfil en assets/ (estilo "Comprobante"):
- *   terminal (tipo winfetch), vista previa de StockPilot y botones de contacto,
+ *   terminal (tipo winfetch) y botones de contacto,
  *   cada uno en claro / oscuro y, cuando aplica, en versión de escritorio y de celular.
  *
  * Uso:  node scripts/generar.mjs
@@ -19,7 +19,6 @@ import {
   documento,
   nbsp,
   anchoMono,
-  reticula,
   cssTema,
   r1,
   r3,
@@ -352,82 +351,6 @@ async function terminal(nombreTema, formato) {
   });
 }
 
-/* ───────────────────────── StockPilot ───────────────────────── */
-
-/*
- * Vista previa de StockPilot para "Featured projects": las rutas reales de la API en el
- * orden en que las usa un comprador, como renglones de un comprobante. Sin cifras ni animación:
- * se lee completa en cualquier visor.
- * Mismo ancho que la vista previa de CartaPorteGuard; en celular se ajusta a la columna.
- */
-const RUTAS_STOCKPILOT = [
-  { metodo: "POST", ruta: "/abc/recalculate", concepto: "ABC classification" },
-  { metodo: "POST", ruta: "/purchase-targets/recalculate", concepto: "Purchase targets" },
-  { metodo: "GET", ruta: "/purchase-targets/{branchId}/{productId}", concepto: "Step by step" },
-  { metodo: "POST", ruta: "/purchase-orders/suggest", concepto: "Purchase orders" },
-];
-
-async function stockpilot(nombreTema) {
-  const t = temas[nombreTema];
-  const f = new Fuentes();
-  const W = 508;
-  const M = 24;
-  const x1 = W - M;
-  const lbl = 11;
-  const tam = 12;
-  const titulo = 24;
-  const yLbl = 34;
-  const yTinta = 46;
-  const yTitulo = 88;
-  const yRutas = 108; // regla fina antes del primer renglón
-  const altoRenglon = 30;
-  const yPieRegla = yRutas + RUTAS_STOCKPILOT.length * altoRenglon;
-  const yPie = yPieRegla + 24;
-  const H = yPie + 18;
-  const partes = [
-    `<rect class="paper" width="${W}" height="${H}"/>`,
-    reticula({ x0: M, x1, y0: 0, y1: H, medianil: 10 }),
-    `<text x="${M}" y="${yLbl}" font-size="${lbl}" class="m5 accent lbl">${f.usar("m5", "STOCKPILOT")}</text>`,
-    `<text x="${x1}" y="${yLbl}" font-size="${lbl}" text-anchor="end" class="m5 muted lbl">${f.usar("m5", "PURCHASING AND INVENTORY API")}</text>`,
-    `<rect class="ink" x="${M}" y="${yTinta}" width="${x1 - M}" height="2"/>`,
-    `<text x="${M - 1}" y="${yTitulo}" font-size="${titulo}" letter-spacing="-0.02em" class="d8 ink">${f.usar("d8", "What to buy, when, and how much")}</text>`,
-  ];
-
-  const avance = tam * AVANCE_MONO;
-  const xMetodo = M + 3 * avance;
-  const xRuta = xMetodo + 5 * avance;
-  RUTAS_STOCKPILOT.forEach((r, i) => {
-    const arriba = yRutas + i * altoRenglon;
-    const y = arriba + 19;
-    const finRuta = xRuta + anchoMono(r.ruta, tam);
-    if (finRuta + 16 > x1 - anchoMono(r.concepto, tam)) throw new Error(`No cabe el renglón ${r.ruta}`);
-    partes.push(
-      `<rect class="rule" x="${M}" y="${arriba}" width="${x1 - M}" height="1"/>`,
-      `<text x="${M}" y="${y}" font-size="${tam}" class="m4 muted">${f.usar("m4", String(i + 1).padStart(2, "0"))}</text>`,
-      `<text x="${r1(xMetodo)}" y="${y}" font-size="${tam}" class="m5 accent">${f.usar("m5", r.metodo)}</text>`,
-      `<text x="${r1(xRuta)}" y="${y}" font-size="${tam}" class="m4 ink">${f.usar("m4", r.ruta)}</text>`,
-      `<text x="${x1}" y="${y}" font-size="${tam}" text-anchor="end" class="m4 muted">${f.usar("m4", r.concepto)}</text>`,
-    );
-  });
-
-  partes.push(
-    `<rect class="rule" x="${M}" y="${yPieRegla}" width="${x1 - M}" height="1"/>`,
-    `<text x="${M}" y="${yPie}" font-size="11" class="m4 muted">${f.usar("m4", "Calculations run in T-SQL stored procedures")}</text>`,
-    `<rect class="borde" x=".5" y=".5" width="${W - 1}" height="${H - 1}"/>`,
-  );
-
-  const resumen = RUTAS_STOCKPILOT.map((r) => `${r.concepto}: ${r.metodo} ${r.ruta}`).join("; ");
-  return documento({
-    ancho: W,
-    alto: H,
-    titulo: "StockPilot: purchasing and inventory API",
-    descripcion: `What to buy, when, and how much. ${resumen}. Calculations run in T-SQL stored procedures.`,
-    css: cssTema(t),
-    cuerpo: partes.join("\n"),
-    fuentes: f,
-  });
-}
-
 /* ───────────────────────── Botones ───────────────────────── */
 
 const BOTONES = [
@@ -481,7 +404,6 @@ async function principal() {
       const sufijo = `${formato === "movil" ? "movil-" : ""}${tema}`;
       trabajos.push([`terminal-${sufijo}.svg`, () => terminal(tema, formato)]);
     }
-    trabajos.push([`stockpilot-${tema}.svg`, () => stockpilot(tema)]);
     for (const b of BOTONES) trabajos.push([`boton-${b.id}-${tema}.svg`, () => boton(tema, b)]);
   }
   for (const [nombre, crear] of trabajos) {
