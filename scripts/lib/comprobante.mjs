@@ -48,6 +48,10 @@ const FAMILIAS = {
   m4: { familia: "IBM Plex Mono", ejes: "wght@400", alias: "DG Mono", peso: 400 },
   m5: { familia: "IBM Plex Mono", ejes: "wght@500", alias: "DG Mono", peso: 500 },
   m6: { familia: "IBM Plex Mono", ejes: "wght@600", alias: "DG Mono", peso: 600 },
+  /* `aparte`: su clase solo se escribe en las piezas que la usan, para no cambiar las demás. */
+  a7: { familia: "Archivo", ejes: "wdth,wght@125,750", alias: "DG Display", peso: 750, aparte: true },
+  a6: { familia: "Archivo", ejes: "wdth,wght@112.5,700", alias: "DG Display", peso: 700, aparte: true },
+  a4: { familia: "Archivo", ejes: "wdth,wght@100,400", alias: "DG Display", peso: 400, aparte: true },
 };
 
 const PILA = {
@@ -105,6 +109,7 @@ export class Fuentes {
   /** Reglas de clase para cada fuente usada (.d8, .m4, …). */
   clases() {
     return Object.entries(FAMILIAS)
+      .filter(([clave, f]) => !f.aparte || this.usos.has(clave))
       .map(([clave, f]) => `.${clave}{font-family:${PILA[f.alias]};font-weight:${f.peso}}`)
       .join("");
   }
