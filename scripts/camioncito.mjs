@@ -2,8 +2,9 @@
 /**
  * Camioncito de entregas en estilo "Comprobante": un patio isométrico con el calendario de
  * contribuciones como piso (semanas × días) y un camioncito de reparto que recorre el año y deja
- * paquetes en cada día con contribuciones. Al final se va, el patio terminado se queda unos
- * segundos y vuelve a empezar.
+ * paquetes en cada día con contribuciones. La altura de la pila y el tono de sus cajas dicen cuántas
+ * hubo ese día; los tonos siguen los cuatro niveles de la gráfica de GitHub. Al final se va, el patio
+ * terminado se queda unos segundos y vuelve a empezar.
  *
  * Uso:
  *   node scripts/camioncito.mjs --usuario Davix00 --salida dist/camioncito
@@ -23,7 +24,7 @@
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { temas, Fuentes, documento, reticula, cssTema, r1 } from "./lib/comprobante.mjs";
+import { temas, Fuentes, documento, reticula, cssTema, anchoMono, r1 } from "./lib/comprobante.mjs";
 
 /* ───────────────────────── Argumentos ───────────────────────── */
 
@@ -38,7 +39,7 @@ const CONSULTA = `query($login: String!) {
   user(login: $login) {
     contributionsCollection {
       contributionCalendar {
-        weeks { contributionDays { date contributionCount weekday } }
+        weeks { contributionDays { date contributionCount contributionLevel weekday } }
       }
     }
   }
@@ -71,13 +72,20 @@ async function calendarioDeApi(usuario, token) {
   return desdeSemanas(calendario.weeks);
 }
 
+/** Niveles de actividad de la API (los verdes de la gráfica de GitHub), de menos a más. */
+const NIVELES = { FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+
 /** Semanas de la API (o de un JSON guardado con ese formato) a la retícula semanas × días. */
 function desdeSemanas(semanasApi) {
   if (!Array.isArray(semanasApi)) return [];
   return semanasApi.map((s) => {
     const semana = new Array(7).fill(null);
     for (const dia of s.contributionDays ?? []) {
-      semana[dia.weekday] = { fecha: dia.date, cantidad: Number(dia.contributionCount) || 0 };
+      semana[dia.weekday] = {
+        fecha: dia.date,
+        cantidad: Number(dia.contributionCount) || 0,
+        nivel: NIVELES[dia.contributionLevel],
+      };
     }
     return semana;
   });
@@ -135,13 +143,28 @@ function calendarioSintetico() {
   return desdeCompacto({ desde: aFecha(fin - 365 * DIA_MS), hasta: aFecha(fin), dias });
 }
 
+/**
+ * Completa el nivel (1 a 4) de los días que no lo traen de la API: formato compacto y año sintético.
+ * Imita a GitHub: cuartos del día más activo del año, sin contar los días atípicos (los que pasan
+ * de Q3 + 1.5 · RIC), que quedan en el nivel 4.
+ */
+function completarNiveles(semanas) {
+  const activos = semanas.flat().filter((d) => d?.cantidad > 0);
+  const orden = activos.map((d) => d.cantidad).sort((a, b) => a - b);
+  const cuartil = (q) => orden[Math.round((orden.length - 1) * q)];
+  const limite = cuartil(0.75) + 1.5 * (cuartil(0.75) - cuartil(0.25));
+  const tope = orden.findLast((n) => n <= limite);
+  for (const d of activos) d.nivel ??= Math.min(4, Math.ceil((4 * d.cantidad) / tope));
+  return semanas;
+}
+
 function validar(semanas, origen) {
   const dias = semanas.flat().filter(Boolean);
   if (!dias.length) throw new Error(`${origen} no trae días del calendario; no se publica nada.`);
   if (!dias.some((d) => d.cantidad > 0)) {
     throw new Error(`${origen} no trae contribuciones en todo el año; no se publica una imagen vacía.`);
   }
-  return semanas;
+  return completarNiveles(semanas);
 }
 
 /* ───────────────────────── Escena ───────────────────────── */
@@ -178,7 +201,13 @@ const ESTILOS = {
     raya: "#b9b6ab",
     mes: temas.claro.muted,
     sombra: "rgba(18,18,16,0.15)",
-    paquete: { arriba: "#f0c4b2", frente: "#e38463", lado: "#c73a12", trazo: "#7f2208", cinta: "#f2f0e9" },
+    // De menos a más actividad: cada nivel es más intenso (más oscuro) que el anterior.
+    paquetes: [
+      { arriba: "#f8d6c8", frente: "#f0c4b2", lado: "#dd9a80", trazo: "#a8553a", cinta: "#c73a12" },
+      { arriba: "#f0a88d", frente: "#e38463", lado: "#c9603c", trazo: "#7f2208", cinta: "#7f2208" },
+      { arriba: "#e86a42", frente: "#d1431a", lado: "#a6300d", trazo: "#5e1905", cinta: "#f2f0e9" },
+      { arriba: "#b5310c", frente: "#962808", lado: "#651a05", trazo: "#3d0f02", cinta: "#f0c4b2" },
+    ],
     carga: { arriba: "#3b3a34", frente: "#22211c", lado: "#121210", franja: "#c73a12", codigo: "#e3dfd3" },
     cabina: { arriba: "#e38463", frente: "#c73a12", lado: "#7f2208", vidrio: "#22211c", faro: "#f0c4b2" },
     chasis: "#121210",
@@ -194,7 +223,13 @@ const ESTILOS = {
     raya: "#3b3a34",
     mes: temas.oscuro.muted,
     sombra: "rgba(0,0,0,0.55)",
-    paquete: { arriba: "#ff8a63", frente: "#e0552c", lado: "#8f3418", trazo: "#4d2114", cinta: "#f0c4b2" },
+    // De menos a más actividad: cada nivel es más vivo y luminoso que el anterior.
+    paquetes: [
+      { arriba: "#733320", frente: "#582616", lado: "#3d190e", trazo: "#a14c2f", cinta: "#e0552c" },
+      { arriba: "#c24e2c", frente: "#9c3e22", lado: "#6a2915", trazo: "#3a160b", cinta: "#f0c4b2" },
+      { arriba: "#ff7547", frente: "#e0552c", lado: "#983819", trazo: "#4d2114", cinta: "#f2f0e9" },
+      { arriba: "#ffc9b4", frente: "#ff9c7a", lado: "#e2683f", trazo: "#7a2c14", cinta: "#8f3418" },
+    ],
     carga: { arriba: "#f2f0e9", frente: "#e3dfd3", lado: "#b9b6ab", franja: "#ff6a3d", codigo: "#3b3a34" },
     cabina: { arriba: "#ff8a63", frente: "#e0552c", lado: "#8f3418", vidrio: "#22211c", faro: "#f2f0e9" },
     chasis: "#3b3a34",
@@ -348,7 +383,7 @@ async function escena({ semanasTodas, tema, formato }) {
   semanas.forEach((semana, w) =>
     semana.forEach((dia, d) => {
       const n = dia ? cajasPorDia(dia.cantidad) : 0;
-      if (n) pilas.push({ w, d, n, fecha: dia.fecha });
+      if (n) pilas.push({ w, d, n, nivel: dia.nivel, fecha: dia.fecha });
     }),
   );
   const paradas = [];
@@ -390,7 +425,9 @@ async function escena({ semanasTodas, tema, formato }) {
   const oy = arriba - minY * s;
   const yRegla = Math.round(oy + maxY * s + 14);
   const yPie = yRegla + 24;
-  const H = yPie + 18;
+  // En celular la leyenda no cabe junto al texto del pie: va en su propio renglón.
+  const yLeyenda = formato === "movil" ? yPie + 20 : yPie;
+  const H = yLeyenda + 18;
   const { P, D } = proyector(cam, s, ox, oy);
 
   /* Entrada y salida del camión: completamente fuera del cuadro. */
@@ -401,11 +438,15 @@ async function escena({ semanasTodas, tema, formato }) {
 
   let css = cssTema(t);
   const clase = (nombre, reglas) => (css += `.${nombre}{${reglas}}`);
-  clase("pa", `fill:${e.paquete.arriba}`);
-  clase("pf", `fill:${e.paquete.frente}`);
-  clase("pl", `fill:${e.paquete.lado}`);
-  clase("pk polygon", `stroke:${e.paquete.trazo};stroke-width:.5;stroke-linejoin:round`);
-  clase("ci", `fill:none;stroke:${e.paquete.cinta};stroke-width:1.1;stroke-linecap:butt;opacity:.75`);
+  e.paquetes.forEach((q, i) => {
+    clase(`a${i + 1}`, `fill:${q.arriba}`);
+    clase(`f${i + 1}`, `fill:${q.frente}`);
+    clase(`l${i + 1}`, `fill:${q.lado}`);
+    clase(`n${i + 1}`, `stroke:${q.trazo}`);
+    clase(`c${i + 1}`, `stroke:${q.cinta}`);
+  });
+  clase("pk", "stroke-width:.5;stroke-linejoin:round");
+  clase("ci", "fill:none;stroke-width:1.1;stroke-linecap:butt;opacity:.75");
   clase("ca", `fill:${e.carga.arriba}`);
   clase("cf", `fill:${e.carga.frente}`);
   clase("cl", `fill:${e.carga.lado}`);
@@ -491,15 +532,15 @@ async function escena({ semanasTodas, tema, formato }) {
   );
   partes.push(`<g class="camion">${sombra}</g>`);
 
-  /* Paquetes: dos tamaños, con cinta. Origen en el centro de la base. */
-  const paquete = (id, [a, b]) => {
+  /* Paquetes: dos tamaños por cada nivel de actividad, con cinta. Origen en el centro de la base. */
+  const paquete = (id, [a, b], nivel) => {
     const Pq = (x, y, z) => D(x, y, z);
     const h = CAJA.alto;
-    const caras = caja3d(Pq, [-a / 2, -b / 2, 0], [a / 2, b / 2, h], { lado: "pl", frente: "pf", arriba: "pa" });
-    const cinta = `<path class="ci" d="M${puntos([Pq(0, -b / 2, h)])}L${puntos([Pq(0, b / 2, h)])}L${puntos([Pq(0, b / 2, h * 0.45)])}"/>`;
-    return `<g id="${id}" class="pk">${caras}${cinta}</g>`;
+    const caras = caja3d(Pq, [-a / 2, -b / 2, 0], [a / 2, b / 2, h], { lado: `l${nivel}`, frente: `f${nivel}`, arriba: `a${nivel}` });
+    const cinta = `<path class="ci c${nivel}" d="M${puntos([Pq(0, -b / 2, h)])}L${puntos([Pq(0, b / 2, h)])}L${puntos([Pq(0, b / 2, h * 0.45)])}"/>`;
+    return `<g id="${id}${nivel}" class="pk n${nivel}">${caras}${cinta}</g>`;
   };
-  defs.push(paquete("ka", CAJA.a), paquete("kb", CAJA.b));
+  for (const nivel of [1, 2, 3, 4]) defs.push(paquete("ka", CAJA.a, nivel), paquete("kb", CAJA.b, nivel));
 
   /* Vuelos compartidos por fila y nivel: salen del camión, hacen un arco y caen en su lugar. */
   const vuelos = new Map();
@@ -518,7 +559,7 @@ async function escena({ semanasTodas, tema, formato }) {
       if (!vuelos.has(nombre)) vuelos.set(nombre, cae ? keyframesCaida(nombre, p.d, j, D, L) : keyframesVuelo(nombre, p.d, j, D, L));
       const t0 = lanzamiento(plan, p, j);
       hijos.push(
-        `<use href="#${tipo}" x="${r1(dx)}" y="${r1(dy)}" class="${nombre}" style="animation-delay:${Math.round((t0 - L) * 1000) / 1000}s"/>`,
+        `<use href="#${tipo}${p.nivel}" x="${r1(dx)}" y="${r1(dy)}" class="${nombre}" style="animation-delay:${Math.round((t0 - L) * 1000) / 1000}s"/>`,
       );
     }
     cajas.push(`<g class="q${i}" transform="translate(${r1(X)} ${r1(Y)})">${hijos.join("")}</g>`);
@@ -551,13 +592,26 @@ async function escena({ semanasTodas, tema, formato }) {
 
   /* Marco: encabezado y pie como el resto del perfil. */
   const tamLbl = formato === "movil" ? 11 : 12;
+  const tamPie = formato === "movil" ? 10.5 : 12;
   const meses = Math.round((N * 7) / 30.4);
   partes.push(
     `<text x="${M}" y="38" font-size="${tamLbl}" class="m5 accent lbl">${f.usar("m5", formato === "movil" ? "DELIVERIES" : "DELIVERY LOG")}</text>`,
     `<text x="${x1}" y="38" font-size="${tamLbl}" text-anchor="end" class="m5 muted lbl">${f.usar("m5", meses >= 12 ? "LAST 12 MONTHS" : `LAST ${meses} MONTHS`)}</text>`,
     `<rect class="ink" x="${M}" y="50" width="${x1 - M}" height="2"/>`,
     `<rect class="rule" x="${M}" y="${yRegla}" width="${x1 - M}" height="1"/>`,
-    `<text x="${M}" y="${yPie}" font-size="${formato === "movil" ? 10.5 : 12}" class="m4 muted">${f.usar("m4", "Each stack is a day with public contributions")}</text>`,
+    `<text x="${M}" y="${yPie}" font-size="${tamPie}" class="m4 muted">${f.usar("m4", "Each stack is a day with public contributions")}</text>`,
+  );
+
+  /* Leyenda de los tonos: una caja de cada nivel, igual a las del patio. */
+  const [cajaIzq, cajaDer] = [D(-CAJA.a[0] / 2, CAJA.a[1] / 2)[0], D(CAJA.a[0] / 2, -CAJA.a[1] / 2)[0]];
+  const paso = cajaDer - cajaIzq + 4;
+  const xCajas = x1 - anchoMono("More", tamPie) - 7 - 4 * paso + 4;
+  // Centra las cajas en la altura de las mayúsculas del renglón.
+  const yCaja = yLeyenda - tamPie * 0.35 - D(0, 0, CAJA.alto / 2)[1];
+  partes.push(
+    `<text x="${r1(xCajas - 7)}" y="${yLeyenda}" font-size="${tamPie}" text-anchor="end" class="m4 muted">${f.usar("m4", "Less")}</text>`,
+    ...[1, 2, 3, 4].map((nivel, i) => `<use href="#ka${nivel}" x="${r1(xCajas - cajaIzq + i * paso)}" y="${r1(yCaja)}"/>`),
+    `<text x="${x1}" y="${yLeyenda}" font-size="${tamPie}" text-anchor="end" class="m4 muted">${f.usar("m4", "More")}</text>`,
   );
   partes.push(`<rect class="borde" x=".5" y=".5" width="${W - 1}" height="${H - 1}"/>`);
 
@@ -566,7 +620,7 @@ async function escena({ semanasTodas, tema, formato }) {
     alto: H,
     titulo: "Delivery truck",
     descripcion:
-      "Isometric yard with the GitHub contribution grid as its floor. A small delivery truck drives through the year and drops a stack of packages on each day with public contributions; the more contributions that day, the taller the stack.",
+      "Isometric yard with the GitHub contribution grid as its floor. A small delivery truck drives through the year and drops a stack of packages on each day with public contributions; the more contributions that day, the taller the stack and the stronger its coral tone, in the four levels of the GitHub graph.",
     css,
     cuerpo: [`<defs>${defs.join("")}</defs>`, ...partes].join("\n"),
     fuentes: f,
