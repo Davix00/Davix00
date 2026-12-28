@@ -217,18 +217,19 @@ const ESTILOS = {
   oscuro: {
     piso: ["#191915", "#22211c"],
     junta: temas.oscuro.paper,
-    tinte: "#4d2114",
+    tinte: "#3a3128",
     calle: "rgba(236,234,226,0.03)",
     bordeCalle: "rgba(236,234,226,0.16)",
     raya: "#3b3a34",
     mes: temas.oscuro.muted,
     sombra: "rgba(0,0,0,0.55)",
-    // De menos a más actividad: cada nivel es más vivo y luminoso que el anterior.
+    // De menos a más actividad: piedra, cartón kraft, ámbar y el coral de la marca. Cambia el color y
+    // también sube la luminosidad en cada nivel, para que se distingan sin depender del matiz.
     paquetes: [
-      { arriba: "#733320", frente: "#582616", lado: "#3d190e", trazo: "#a14c2f", cinta: "#e0552c" },
-      { arriba: "#c24e2c", frente: "#9c3e22", lado: "#6a2915", trazo: "#3a160b", cinta: "#f0c4b2" },
-      { arriba: "#ff7547", frente: "#e0552c", lado: "#983819", trazo: "#4d2114", cinta: "#f2f0e9" },
-      { arriba: "#ffc9b4", frente: "#ff9c7a", lado: "#e2683f", trazo: "#7a2c14", cinta: "#8f3418" },
+      { arriba: "#504c44", frente: "#3d3a34", lado: "#2b2924", trazo: "#6b685e", cinta: "#9a978c" },
+      { arriba: "#7f5e3d", frente: "#634830", lado: "#453220", trazo: "#2a1d11", cinta: "#d3b48c" },
+      { arriba: "#b0721c", frente: "#8c5914", lado: "#5f3c0d", trazo: "#332006", cinta: "#f0d9a8" },
+      { arriba: "#ff6f43", frente: "#e8562a", lado: "#a13a18", trazo: "#4d2114", cinta: "#f0c4b2" },
     ],
     carga: { arriba: "#f2f0e9", frente: "#e3dfd3", lado: "#b9b6ab", franja: "#ff6a3d", codigo: "#3b3a34" },
     cabina: { arriba: "#ff8a63", frente: "#e0552c", lado: "#8f3418", vidrio: "#22211c", faro: "#f2f0e9" },
@@ -620,7 +621,7 @@ async function escena({ semanasTodas, tema, formato }) {
     alto: H,
     titulo: "Delivery truck",
     descripcion:
-      "Isometric yard with the GitHub contribution grid as its floor. A small delivery truck drives through the year and drops a stack of packages on each day with public contributions; the more contributions that day, the taller the stack and the stronger its coral tone, in the four levels of the GitHub graph.",
+      "Isometric yard with the GitHub contribution grid as its floor. A small delivery truck drives through the year and drops a stack of packages on each day with public contributions; the more contributions that day, the taller the stack, and its color marks one of the four activity levels of the GitHub graph.",
     css,
     cuerpo: [`<defs>${defs.join("")}</defs>`, ...partes].join("\n"),
     fuentes: f,
