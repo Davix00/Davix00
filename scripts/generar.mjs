@@ -56,8 +56,6 @@ for (const fila of LOGO) {
   const largo = fila.reduce((n, [s]) => n + [...s].length, 0);
   if (largo !== ANCHO_LOGO) throw new Error(`Fila del logo con ${largo} columnas (se esperan ${ANCHO_LOGO})`);
 }
-/* Separación entre el logo y los datos, en columnas. */
-const SEPARACION_LOGO = 3;
 
 /*
  * Caracteres de bloque y de recuadro: se dibujan como geometría de celda (igual que Windows
@@ -76,7 +74,7 @@ const TRAZOS = {
 };
 
 /** Pinta una fila de segmentos [texto, color, fuente] en una retícula de celdas. */
-function pintarFila({ segmentos, x, y, avance, alto, ascenso, tam, f }) {
+function pintarFila({ segmentos, x, y, avance, alto, ascenso, tam, f, grosor = 1.25 }) {
   const arriba = y - alto * ascenso;
   const medio = r1(arriba + alto / 2);
   const rellenos = {};
@@ -126,7 +124,7 @@ function pintarFila({ segmentos, x, y, avance, alto, ascenso, tam, f }) {
   const geometria = [
     ...Object.entries(rellenos).map(([c, d]) => `<path fill="${colorDe[c]}" shape-rendering="crispEdges" d="${d.join("")}"/>`),
     ...Object.entries(trazos).map(
-      ([c, d]) => `<path fill="none" stroke="${colorDe[c]}" stroke-width="1.25" stroke-linecap="square" d="${d.join("")}"/>`,
+      ([c, d]) => `<path fill="none" stroke="${colorDe[c]}" stroke-width="${grosor}" stroke-linecap="square" d="${d.join("")}"/>`,
     ),
   ];
   return geometria.join("") + textos.join("");
@@ -137,8 +135,8 @@ function pintarFila({ segmentos, x, y, avance, alto, ascenso, tam, f }) {
  * Windows da en mayúsculas), guiones del mismo largo, "Clave: valor", línea vacía y la barra
  * de colores (8 normales y 8 brillantes, de 3 celdas cada uno).
  * Datos: solo lo que el owner aprobó (sin edad, fechas ni empresas). En escritorio cada dato va en
- * una sola línea; en celular (`partido`) los valores largos siguen en la línea de abajo, alineados
- * con el valor, para que la tarjeta sea angosta.
+ * una sola línea, con los valores en su propia columna (`colValor`); en las versiones angostas
+ * (`partido`) los valores largos siguen en la línea de abajo, alineados con el valor.
  */
 const USUARIO = "david";
 const EQUIPO = "PUEBLA";
@@ -149,8 +147,8 @@ const BARRA_COLORES = [
   ["#4d2114", "#7f2208", "#8f3418", "#c73a12", "#e0552c", "#ff6a3d", "#ff8a63", "#f0c4b2"],
 ];
 
-function datosWinfetch({ partido }) {
-  const par = (clave, valor) => [[clave, "ta", "m6"], [": ", "tx", "m4"], [valor, "tx", "m4"]];
+function datosWinfetch({ partido, colValor = 0 }) {
+  const par = (clave, valor) => [[clave, "ta", "m6"], [":".padEnd(Math.max(2, colValor - clave.length)), "tx", "m4"], [valor, "tx", "m4"]];
   const sigue = (clave, valor) => [[" ".repeat([...clave].length + 2) + valor, "tx", "m4"]];
   /* Valor en dos partes: juntas en una línea o, si va partido, la segunda en la línea de abajo. */
   const parLargo = (clave, inicio, resto, union) =>
@@ -176,14 +174,22 @@ const columnasDe = (contenido) =>
   contenido.barra ? contenido.barra.length * 3 : contenido.reduce((n, [s]) => n + [...s].length, 0);
 
 /*
- * Escritorio: apaisada (cerca de 2:1), logo a la izquierda y datos a la derecha; el README la
- * muestra a su tamaño natural (W px). Celular: logo arriba y datos abajo.
- * `ascenso`: parte de la celda sobre la línea base; en escritorio da píxeles enteros (16 × 0.75)
- * para que no se vean costuras entre las filas del logo.
+ * El README las muestra a todo el ancho de la columna. Escritorio: 846 px, el ancho de la columna del
+ * perfil (como CartaPorteGuard), con el logo a la izquierda, tan alto como los datos. Medio: para las
+ * columnas de 400 a 670 px, donde la de escritorio quedaría ilegible. Celular: logo arriba y datos abajo.
+ * `logo`: celda del logo (`avance` × `lh`) y `dy`, lo que baja respecto a la primera fila de datos;
+ * `xDatos`: x de los datos. `ascenso`: parte de la celda sobre la línea base; con la celda del logo
+ * da píxeles enteros para que no se vean costuras entre sus filas.
  */
 const FORMATOS_TERMINAL = {
   escritorio: {
-    W: 656, barra: 32, tam: 13.5, lh: 16, ascenso: 0.75, padX: 19, padTop: 25, padBottom: 16, apilado: false,
+    W: 846, barra: 32, tam: 14.5, lh: 17, ascenso: 0.75, padX: 28, padTop: 23, padBottom: 15, apilado: false,
+    logo: { avance: 13, lh: 26, dy: -10.25 }, xDatos: 287, colValor: 18,
+    pestana: 150, fb: 11.5, control: { borde: 20, paso: 38, lado: 9 },
+  },
+  medio: {
+    W: 520, barra: 32, tam: 14, lh: 16, ascenso: 0.75, padX: 22, padTop: 25, padBottom: 16, apilado: false,
+    logo: { avance: 8.4, lh: 16, dy: 0 }, xDatos: 198, partido: true,
     pestana: 150, fb: 11.5, control: { borde: 20, paso: 38, lado: 9 },
   },
   movil: {
@@ -205,22 +211,16 @@ async function terminal(nombreTema, formato) {
     controlesMut: t.muted,
   };
 
-  // Filas de salida: cada una es una lista de [x en columnas, contenido].
+  // Filas de salida: cada una es una lista de [x en px desde el margen, contenido].
   const logo = LOGO.map((segs) => segs.map(([s, cl]) => [s, cl, "m4"]));
-  const datos = datosWinfetch({ partido: c.apilado });
+  const datos = datosWinfetch({ partido: c.apilado || c.partido, colValor: c.colValor });
   const filas = [];
   if (c.apilado) {
     logo.forEach((segs) => filas.push([[0, segs]]));
     filas.push([]);
     datos.forEach((d) => filas.push([[0, d]]));
   } else {
-    const colDatos = ANCHO_LOGO + SEPARACION_LOGO;
-    for (let i = 0; i < Math.max(logo.length, datos.length); i++) {
-      const fila = [];
-      if (logo[i]) fila.push([0, logo[i]]);
-      if (datos[i]) fila.push([colDatos, datos[i]]);
-      filas.push(fila);
-    }
+    datos.forEach((d) => filas.push([[c.xDatos - c.padX, d]]));
   }
 
   const prompt = "PS C:\\Users\\david> ";
@@ -228,12 +228,12 @@ async function terminal(nombreTema, formato) {
   const x0 = c.padX;
 
   // Todo debe caber dentro del margen derecho.
-  const columnas = Math.max(
-    [...prompt].length + comando.length + 1,
-    ...filas.flatMap((fila) => fila.map(([col, contenido]) => col + columnasDe(contenido))),
+  const ancho = Math.max(
+    ([...prompt].length + comando.length + 1) * avance,
+    ...filas.flatMap((fila) => fila.map(([dx, contenido]) => dx + columnasDe(contenido) * avance)),
   );
-  if (x0 + columnas * avance > W - c.padX + 0.5) {
-    throw new Error(`La terminal (${formato}) necesita ${columnas} columnas y no caben en ${W} px`);
+  if (x0 + ancho > W - c.padX + 0.5) {
+    throw new Error(`La terminal (${formato}) necesita ${r1(ancho + 2 * x0)} px y su lienzo mide ${W}`);
   }
 
   const totalFilas = 2 + filas.length + 2; // prompt, vacía, salida…, vacía, prompt
@@ -299,8 +299,19 @@ async function terminal(nombreTema, formato) {
     const y = baseY(k);
     css += `.f${i}{animation:ap .01s linear ${r3(tSalida + i * paso)}s both}`;
     const dentro = [];
-    for (const [col, contenido] of fila) {
-      const x = x0 + col * avance;
+    if (c.logo) {
+      // El logo tiene su propia celda: cada una de sus filas sale con la fila de datos que le toca.
+      const { avance: al, lh: hl, dy } = c.logo;
+      logo.forEach((segmentos, j) => {
+        if (Math.floor((j * hl) / lh) !== i) return;
+        const yl = r1(arribaDe(2) + dy + (j + c.ascenso) * hl);
+        // El recuadro se dibuja a media celda del borde: se recorre para alinearlo con el prompt.
+        const xl = c.logo.lh > lh ? x0 - al / 2 : x0;
+        dentro.push(pintarFila({ segmentos, x: xl, y: yl, avance: al, alto: hl, ascenso: c.ascenso, tam, f, grosor: r1((1.25 * hl) / 16) }));
+      });
+    }
+    for (const [dx, contenido] of fila) {
+      const x = x0 + dx;
       if (contenido.barra) {
         // Cada color es una celda de fondo de 3 columnas; las dos filas quedan pegadas.
         const ancho = 3 * avance;
@@ -669,11 +680,9 @@ async function principal() {
   await mkdir(carpeta, { recursive: true });
   const trabajos = [];
   for (const tema of ["claro", "oscuro"]) {
-    for (const formato of ["escritorio", "movil"]) {
-      const sufijo = `${formato === "movil" ? "movil-" : ""}${tema}`;
-      trabajos.push([`terminal-${sufijo}.svg`, () => terminal(tema, formato)]);
-      trabajos.push([`cartaporteguard-${sufijo}.svg`, () => cartaporteguard(tema, formato)]);
-    }
+    const archivo = (pieza, formato) => `${pieza}-${formato === "escritorio" ? "" : `${formato}-`}${tema}.svg`;
+    for (const formato of ["escritorio", "medio", "movil"]) trabajos.push([archivo("terminal", formato), () => terminal(tema, formato)]);
+    for (const formato of ["escritorio", "movil"]) trabajos.push([archivo("cartaporteguard", formato), () => cartaporteguard(tema, formato)]);
     trabajos.push([`portafolio-${tema}.svg`, () => portafolio(tema)]);
     for (const b of BOTONES) trabajos.push([`boton-${b.id}-${tema}.svg`, () => boton(tema, b)]);
   }

@@ -11,7 +11,8 @@
   El orden de los <source> importa: la versión oscura de escritorio va primero. Con un tema fijo,
   GitHub reemplaza el media de las fuentes oscuras (se pierde el ancho) y gana la primera.
   CartaPorteGuard cambia a su versión angosta en 1011 px, no en 600: entre esos anchos GitHub deja
-  el perfil a dos columnas y la imagen de escritorio quedaría ilegible.
+  el perfil a dos columnas y la imagen de escritorio quedaría ilegible. Por lo mismo, la terminal
+  tiene una versión intermedia (terminal-medio) de 601 a 1099 px, donde la columna mide de 398 a 685 px.
 -->
 
 Full stack developer in Puebla, Mexico. I build purchasing, inventory, and Carta Porte (Mexico's digital bill of lading) software with **.NET, C#, and SQL Server**, and web tools with **React and TypeScript**. Creator of [CartaPorteGuard](https://cartaporteguard.davidgalaviz.com).
@@ -19,10 +20,12 @@ Full stack developer in Puebla, Mexico. I build purchasing, inventory, and Carta
 ## § 01 · About
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/terminal-oscuro.svg">
+  <source media="(prefers-color-scheme: dark) and (min-width: 1100px)" srcset="assets/terminal-oscuro.svg">
+  <source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="assets/terminal-medio-oscuro.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-movil-oscuro.svg">
   <source media="(max-width: 600px)" srcset="assets/terminal-movil-claro.svg">
-  <img alt="PowerShell terminal running winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Databases: SQL Server. Current projects: StockPilot and CartaPorteGuard. Uptime: since age 10 (tech support with my dad). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="656">
+  <source media="(max-width: 1099px)" srcset="assets/terminal-medio-claro.svg">
+  <img alt="PowerShell terminal running winfetch. david@PUEBLA. OS: Windows 11. Shell: PowerShell. Editor: VS Code. Stack: .NET, C#, SQL Server, React, TypeScript. Databases: SQL Server. Current projects: StockPilot and CartaPorteGuard. Uptime: since age 10 (tech support with my dad). Portfolio: davidgalaviz.com." src="assets/terminal-claro.svg" width="100%">
 </picture>
 
 ## § 02 · Featured projects
