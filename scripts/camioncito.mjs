@@ -223,10 +223,10 @@ const ESTILOS = {
     raya: "#3b3a34",
     mes: temas.oscuro.muted,
     sombra: "rgba(0,0,0,0.55)",
-    // De menos a más actividad: piedra, cartón kraft, ámbar y el coral de la marca. Cambia el color y
+    // De menos a más actividad: azul acero, cartón kraft, ámbar y el coral de la marca. Cambia el color y
     // también sube la luminosidad en cada nivel, para que se distingan sin depender del matiz.
     paquetes: [
-      { arriba: "#504c44", frente: "#3d3a34", lado: "#2b2924", trazo: "#6b685e", cinta: "#9a978c" },
+      { arriba: "#3f4f60", frente: "#303d4b", lado: "#212b36", trazo: "#5d7187", cinta: "#92a3b5" },
       { arriba: "#7f5e3d", frente: "#634830", lado: "#453220", trazo: "#2a1d11", cinta: "#d3b48c" },
       { arriba: "#b0721c", frente: "#8c5914", lado: "#5f3c0d", trazo: "#332006", cinta: "#f0d9a8" },
       { arriba: "#ff6f43", frente: "#e8562a", lado: "#a13a18", trazo: "#4d2114", cinta: "#f0c4b2" },
